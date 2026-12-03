@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrystalLine｜Opus 5.5 游戏技术美术环境诊断报告</title>
+<meta name="description" content="CrystalLine Hero A Pilot01 的技术美术环境审计，涵盖 Blender 与 Unity 实测能力、模型拓扑、骨骼权重和八张诊断截图。">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/report.css"></head>
+<body id="top"><a class="skip" href="#capabilities">跳至报告正文</a>
+<header class="bar"><div class="frame row"><a class="brand" href="#top"><i aria-hidden="true"></i>CrystalLine</a><span class="barlabel">技术美术报告</span><nav aria-label="快速导航"><a href="#capabilities">能力验证</a><a href="#evidence">诊断截图</a><a href="#conclusions">审计结论</a></nav></div></header>
+<main>
+<div class="cover"><div class="frame covergrid">
+<div class="intro"><p class="overline"><span></span>STAGE 046 <em>/</em> OPUS 5.5</p>
+<h1>游戏技术美术<br>环境诊断报告</h1>
+<p class="lead">针对 Hero A Pilot01，检查 Blender、Unity 与 Tripo 离线资产的制作链路，并评估破碎大剑的几何和骨骼绑定。</p>
+<dl class="covermeta"><div><dt>报告日期</dt><dd><time datetime="2026-12-03">2026.12.03</time></dd></div><div><dt>玩法基线</dt><dd>04.5.1 Candidate08</dd></div></dl></div>
+<figure class="coverfig"><img width="1000" height="1000" src="assets/01_hero_full_rest_iso.png" alt="Hero A 基线模型的四分之三视角静止渲染"><figcaption>Hero A Pilot01 <span>基线模型 · 静止姿态</span></figcaption></figure>
+</div></div>
+<div class="frame"><section class="summary" aria-labelledby="brief"><div><p class="label">审计摘要</p><h2 id="brief">制作工具链可用，武器跟手仍待验证</h2><p>Opus 验证了 Blender 后台处理和 Unity 资产导入。独立工程中的三个 FBX 均通过 Humanoid 映射，但无界面模式连续 25 帧读出的手骨坐标相同。武器替换后的动作表现仍需在图形界面的 Unity 实例中逐帧检查。</p></div>
+<dl class="stats"><div><dt>已实际验证</dt><dd>17</dd></div><div><dt>当前路径不可用</dt><dd>03</dd></div><div><dt>尚未验证</dt><dd>02</dd></div></dl></section>
+<details class="mobiletoc"><summary>报告目录 · 12 章</summary><nav aria-label="移动端目录"><a href="#capabilities"><span>01</span>能力验证</a><a href="#blender"><span>02</span>Blender 专项</a><a href="#files"><span>03</span>本地文件</a><a href="#python"><span>04</span>Python 环境</a><a href="#unity"><span>05</span>Unity 专项</a><a href="#tripo"><span>06</span>Tripo 资产</a><a href="#scope"><span>07</span>权限边界</a><a href="#evidence"><span>08</span>诊断截图</a><a href="#geometry"><span>09</span>模型诊断</a><a href="#alternatives"><span>10</span>替代方案</a><a href="#archive"><span>11</span>附件清单</a><a href="#conclusions"><span>12</span>原报告结论</a></nav></details>
+<div class="layout"><aside class="sidebar"><div class="sticky"><p class="label">报告目录</p><nav aria-label="章节目录"><a href="#capabilities"><span>01</span>能力验证</a><a href="#blender"><span>02</span>Blender 专项</a><a href="#files"><span>03</span>本地文件</a><a href="#python"><span>04</span>Python 环境</a><a href="#unity"><span>05</span>Unity 专项</a><a href="#tripo"><span>06</span>Tripo 资产</a><a href="#scope"><span>07</span>权限边界</a><a href="#evidence"><span>08</span>诊断截图</a><a href="#geometry"><span>09</span>模型诊断</a><a href="#alternatives"><span>10</span>替代方案</a><a href="#archive"><span>11</span>附件清单</a><a href="#conclusions"><span>12</span>原报告结论</a></nav></div></aside>
+<article><div class="source"><strong>阅读说明</strong><p>以下各章依据 MiniMax Design 桌面端的最终 Opus 审计及其附件整理。原件署名 Opus，5.5 版本标注沿用本次任务名称。验证状态对应报告生成时的环境。对话早期曾记录 Blender MCP 握手成功，最终审计时两个 MCP 端口均未监听。修复流程中的历史数据单列于第 9 章。</p></div><section id="capabilities" class="chapter"><h2><small>01</small>能力验证总表</h2><div aria-label="能力验证总表数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">能力</th>
+<th scope="col">状态</th>
+<th scope="col">实测依据</th>
+<th scope="col">证据文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地文件读写</td>
+<td><span class="badge ok">已验证</span></td>
+<td>写入→读回→SHA256 校验成功；Blender 内写文件成功；Unity 内写文件成功</td>
+<td><code>logs/cap_local_files.log</code>、<code>logs/cap_blender.log</code>、<code>qa_data/Unity_CapabilityReport.json</code></td>
+</tr>
+<tr>
+<td>Python 执行</td>
+<td><span class="badge ok">已验证</span></td>
+<td>Python 3.12.8 可执行；12 个标准库模块全部导入成功</td>
+<td><code>logs/cap_local_files.log</code></td>
+</tr>
+<tr>
+<td>Blender 5.2 CLI</td>
+<td><span class="badge ok">已验证</span></td>
+<td><code>--background --factory-startup --python</code> 可跑通全部探针</td>
+<td><code>logs/cap_blender*.log</code></td>
+</tr>
+<tr>
+<td>Blender FBX 导入/导出</td>
+<td><span class="badge ok">已验证</span></td>
+<td>FBX 导入 1.23s；导出成功（11,836 B）</td>
+<td><code>logs/cap_blender.log</code></td>
+</tr>
+<tr>
+<td>Blender GLB 导入</td>
+<td><span class="badge ok">已验证</span></td>
+<td>116 万顶点 GLB 导入 5.4s</td>
+<td><code>logs/cap_blender.log</code></td>
+</tr>
+<tr>
+<td>Blender 网格修复算子</td>
+<td><span class="badge ok">已验证</span></td>
+<td><code>bmesh.ops.triangle_fill</code> / <code>holes_fill</code> / <code>bridge_loops</code> 在真实模型上成功闭合破洞</td>
+<td><code>logs/cap_blender_holes3.log</code></td>
+</tr>
+<tr>
+<td>Blender 降面</td>
+<td><span class="badge ok">已验证</span></td>
+<td><code>DECIMATE</code> 修改器应用成功（8→5 顶点）</td>
+<td><code>logs/cap_blender.log</code></td>
+</tr>
+<tr>
+<td>Blender 顶点组/权重编辑</td>
+<td><span class="badge ok">已验证</span></td>
+<td>bmesh 删面 + vertex group 赋权成功</td>
+<td><code>logs/cap_blender2.log</code></td>
+</tr>
+<tr>
+<td>Blender 渲染</td>
+<td><span class="badge ok">已验证</span></td>
+<td>EEVEE / CYCLES / WORKBENCH 可用；已产出 8 张证据截图</td>
+<td><code>screenshots/</code></td>
+</tr>
+<tr>
+<td>Blender numpy</td>
+<td><span class="badge ok">已验证</span></td>
+<td>2.3.4 可用</td>
+<td><code>logs/cap_blender2.log</code></td>
+</tr>
+<tr>
+<td>Blender 写文件</td>
+<td><span class="badge ok">已验证</span></td>
+<td>内部写文件 + 读回一致</td>
+<td><code>logs/cap_blender.log</code></td>
+</tr>
+<tr>
+<td>Unity batchmode</td>
+<td><span class="badge ok">已验证</span></td>
+<td><code>-batchmode -nographics -executeMethod -quit</code> 全部探针通过</td>
+<td><code>logs/opuscap*.log</code>（探针工程内）</td>
+</tr>
+<tr>
+<td>Unity 资产导入/读取</td>
+<td><span class="badge ok">已验证</span></td>
+<td>3 个 FBX 导入成功；Avatar valid + isHuman 全为 true</td>
+<td><code>qa_data/Unity_CapabilityReport.json</code></td>
+</tr>
+<tr>
+<td>Unity 文件 I/O</td>
+<td><span class="badge ok">已验证</span></td>
+<td>写入→读回 <code>unity-write-ok</code></td>
+<td><code>qa_data/Unity_CapabilityReport.json</code></td>
+</tr>
+<tr>
+<td>Unity 包管理查询</td>
+<td><span class="badge ok">已验证</span></td>
+<td>列出 10 个包（URP 17.3.0 等）</td>
+<td><code>qa_data/Unity_CapabilityReport.json</code></td>
+</tr>
+<tr>
+<td>Tripo 资产读取</td>
+<td><span class="badge ok">已验证</span></td>
+<td>6 个资产全部 PASS：2×GLB 原始、Rig GLB、motion FBX、弯刀 GLB、贴图</td>
+<td><code>logs/cap_tripo_assets*.log</code></td>
+</tr>
+<tr>
+<td>公网访问</td>
+<td><span class="badge ok">已验证</span></td>
+<td><code>百度 HTTPS</code> / <code>GitHub API HTTPS</code> 均可连</td>
+<td><code>logs/cap_local_files.log</code></td>
+</tr>
+<tr>
+<td>Unity Play Mode 动画驱动</td>
+<td><span class="badge off">不可用（batchmode）</span></td>
+<td><code>anim.Play()</code> + <code>anim.Update(0f)</code> 不驱动骨骼，手骨世界坐标 25 帧恒定不变</td>
+<td><code>qa_data/Unity_ProbeReport2.txt</code></td>
+</tr>
+<tr>
+<td>Blender MCP 连接器</td>
+<td><span class="badge off">当前不可用</span></td>
+<td>端口 9876 <code>ConnectionRefusedError</code>；connector 报 <em>"Blender executable not found at 'blender'"</em></td>
+<td><code>logs/cap_local_files.log</code></td>
+</tr>
+<tr>
+<td>Unity MCP bridge</td>
+<td><span class="badge off">当前不可用</span></td>
+<td>端口 6400 <code>ConnectionRefusedError</code>；MCP for Unity 未安装</td>
+<td><code>logs/cap_local_files.log</code></td>
+</tr>
+<tr>
+<td>Unity 主工程交互式 Play</td>
+<td><span class="badge unknown">未验证</span></td>
+<td>本次全程未触碰 <code>CrystalLine</code>（仅写入 <code>Reports\Stage046\</code>）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tripo 在线 API / 重生成</td>
+<td><span class="badge unknown">未验证</span></td>
+<td>未消耗任何 Tripo 额度；仅离线读取已下载资产</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="blender" class="chapter"><h2><small>02</small>Blender 5.2 LTS</h2><h3>版本与环境</h3>
+<pre><code>Blender 5.2.5 LTS (hash 5f2fe3c4701 built 2026-11-24 01:34:44)
+Python 3.13.13 · build_platform Windows · background=True
+</code></pre>
+<p>调用方式（<strong>唯一可靠路径</strong>）：</p>
+<pre><code class="language-powershell">&amp; "blender.exe" `
+  --background --factory-startup --python &lt;script.py&gt; &gt; &lt;log.txt&gt; 2&gt;&amp;1
+</code></pre>
+<ul>
+<li>输出<strong>必须重定向到文件</strong>；PowerShell 直接管道 <code>Select-String</code> 常显示为空。</li>
+<li>日志中的中文为 GBK 乱码，JSON / 英文段可正常解析。</li>
+<li><code>bpy.ops.wm.read_factory_settings()</code> 会使既有对象引用失效 → <strong>先导入 FBX 再定位目标对象</strong>。</li>
+</ul>
+<h3>API 变更（实测确认，非推测）</h3>
+<div aria-label="Blender 5.2 LTS数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">事项</th>
+<th scope="col">结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>action.fcurves</code></td>
+<td><strong>不存在</strong>（<code>has_fcurves_attr: false</code>）。5.x 改为 <code>action.layers[].strips[].channelbags[].fcurves</code></td>
+</tr>
+<tr>
+<td><code>action.layers</code> / <code>action.slots</code></td>
+<td>存在，但新建空 Action 时 <code>n_layers=0</code>、<code>n_slots=0</code></td>
+</tr>
+<tr>
+<td>动画驱动骨骼</td>
+<td>必须设 <code>arm.animation_data.action_slot = ac.slots[0]</code>，否则骨骼不动</td>
+</tr>
+<tr>
+<td><code>bpy.ops.mesh.holes_fill</code></td>
+<td><strong>已移除</strong>。正确算子是 <code>bpy.ops.mesh.fill_holes</code></td>
+</tr>
+<tr>
+<td><code>bmesh.ops.bridge_edge_loops</code></td>
+<td><strong>已重命名</strong>为 <code>bmesh.ops.bridge_loops</code></td>
+</tr>
+<tr>
+<td><code>bpy.ops.mesh.face_fill</code></td>
+<td><strong>已移除</strong></td>
+</tr>
+<tr>
+<td><code>bpy.ops.mesh.primitive_cube_add(subdivisions=)</code></td>
+<td>参数已移除，改用 <code>primitive_grid_add(x_subdivisions=, y_subdivisions=)</code></td>
+</tr>
+<tr>
+<td><code>bpy.ops.object.mode_set</code></td>
+<td>必须用 <code>bpy.ops.object.mode_set(mode="EDIT")</code>，不能用 <code>obj.mode_set("EDIT")</code></td>
+</tr>
+<tr>
+<td><code>bpy.context.preferences.addons.keys()</code></td>
+<td>返回字符串列表，不是 addon 对象列表</td>
+</tr>
+</tbody>
+</table></div>
+<h3>破洞填补路径实测（真实英雄网格，挖 254 面）</h3>
+<p>在英雄 FBX 上挖出真实破洞后，逐条测试填补算子：</p>
+<div aria-label="Blender 5.2 LTS数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">算子</th>
+<th scope="col">状态</th>
+<th scope="col">边界边 520 →</th>
+<th scope="col">闭合效果</th>
+<th scope="col">适用性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bmesh.ops.triangle_fill</code></td>
+<td>✅ PASS</td>
+<td><strong>149</strong></td>
+<td>最佳</td>
+<td><strong>推荐用于剑体切除后的破洞</strong></td>
+</tr>
+<tr>
+<td><code>bmesh.ops.holes_fill</code></td>
+<td>✅ PASS</td>
+<td>227</td>
+<td>良好</td>
+<td>备选</td>
+</tr>
+<tr>
+<td><code>bmesh.ops.bridge_loops</code></td>
+<td>✅ PASS</td>
+<td>429</td>
+<td>部分</td>
+<td>备选</td>
+</tr>
+<tr>
+<td><code>bmesh.ops.grid_fill</code></td>
+<td>✅ PASS</td>
+<td>520</td>
+<td><strong>无效</strong></td>
+<td>不可用</td>
+</tr>
+<tr>
+<td><code>bpy.ops.mesh.fill_holes</code></td>
+<td>⚠️ 脚本层 FAIL</td>
+<td>—</td>
+<td>需 EDIT 模式，batchmode 下易触发 editmode 冲突</td>
+<td>备选（需特殊处理）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>证据：<code>logs/cap_blender_holes3.log</code>（<code>cap_blender_holes.py</code> / <code>holes2.py</code> 为无效夹具版本，保留作为踩坑记录）</p>
+</blockquote>
+<h3>已安装插件（8 个）</h3>
+<pre><code>bl_pkg, cycles, io_anim_bvh, io_curve_svg, io_mesh_uv_layout,
+io_scene_fbx, io_scene_gltf2, pose_library
+</code></pre>
+<blockquote>
+<p>注：<code>io_scene_fbx</code> / <code>io_scene_gltf2</code> 即 FBX/GLB 导入导出官方插件（<code>bpy.ops.import_scene.fbx</code> 等）。</p>
+</blockquote>
+<h3>渲染引擎可用性</h3>
+<pre><code>BLENDER_EEVEE ✅   CYCLES ✅   BLENDER_WORKBENCH ✅
+BLENDER_EEVEE_NEXT ❌ 未注册（该名称在 5.2.5 中不可用，需用 BLENDER_EEVEE）
+</code></pre>
+<blockquote>
+<p>本次全部证据截图使用 <code>BLENDER_EEVEE</code> 成功产出。</p>
+</blockquote>
+<aside class="note"><b>如何理解 520 → 149</b><p>这是在挖除 254 面的探针网格上实测的剩余边界边数。实际切除剑体与护手后的历史记录为 712 条边界边，仍需对替换后的几何单独验收。</p></aside></section><section id="files" class="chapter"><h2><small>03</small>本地文件访问</h2><pre><code>写入 → 读回 probe-ok ✅
+SHA256 6C92DA34B029FAC48A1C7096D9BE5DBE11B9DA86168C1DD7F3C6E522F1532BEC
+</code></pre>
+<ul>
+<li>Blender 内 <code>open(p,"w")</code> 写入 + 读回 <code>blender-write-ok</code> ✅</li>
+<li>Unity 内 <code>File.WriteAllText</code> + <code>File.ReadAllText</code> → <code>unity-write-ok</code> ✅</li>
+<li>中文路径可用（<code>晶线对决</code> 产品名、<code>Reports\Stage046\</code> 路径均正常）</li>
+<li>PowerShell 写文件用 <code>Set-Content -Encoding UTF8</code>；<strong>注意 BOM</strong>：Python <code>json.load</code> 需 <code>encoding="utf-8-sig"</code>，否则报 <code>Unexpected UTF-8 BOM</code></li>
+</ul>
+</section><section id="python" class="chapter"><h2><small>04</small>Python 执行环境</h2><pre><code>Python 3.12.8
+exe  python.exe
+plat Windows 11
+</code></pre>
+<p>12 个标准库模块全部导入成功：
+<code>json</code> <code>csv</code> <code>io</code> <code>os</code> <code>math</code> <code>hashlib</code> <code>shutil</code> <code>subprocess</code> <code>urllib.request</code> <code>sqlite3</code> <code>zipfile</code> <code>struct</code></p>
+<p><strong>注意</strong>：Blender 内嵌 Python 是 <strong>3.13.13</strong>，与外部 3.12.8 版本不同 → 脚本里不要依赖版本特有语法。</p>
+</section><section id="unity" class="chapter"><h2><small>05</small>Unity 导入与动画验证</h2><h3>运行上下文</h3>
+<pre><code>unity_version   6000.3.29f1
+render_pipeline UniversalRenderPipelineAsset
+is_batchmode    true
+company         CrystalLine
+product         晶线对决
+data_path       HeroA_Repair02C_Probe/Assets
+</code></pre>
+<p>探针运行在<strong>独立工程</strong> <code>HeroA_Repair02C_Probe</code>（从 <code>原独立导入工程</code> 复制 ProjectSettings + URP 设置，<strong>未复制主工程任何 gameplay 代码</strong>）。</p>
+<h3>资产导入实测</h3>
+<div aria-label="Unity 导入与动画验证数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">模型</th>
+<th scope="col">三角面</th>
+<th scope="col">Avatar valid</th>
+<th scope="col">isHuman</th>
+<th scope="col">动画片段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HeroA_BASELINE_Official.fbx</code></td>
+<td>48,570</td>
+<td>✅</td>
+<td>✅</td>
+<td>chop 6.58s / idle 15.33s / walk 2.33s</td>
+</tr>
+<tr>
+<td><code>HeroA_Repair02B_Partial.fbx</code></td>
+<td>48,570</td>
+<td>✅</td>
+<td>✅</td>
+<td><code>Armature|Armature|chop</code> 等</td>
+</tr>
+<tr>
+<td><code>HeroA_Repair02C_GripFixed.fbx</code></td>
+<td>48,570</td>
+<td>✅</td>
+<td>✅</td>
+<td><code>Armature|Armature|Armature|Armature|chop</code> 等</td>
+</tr>
+</tbody>
+</table></div>
+<p>材质 <code>Tripo 模型材质</code> → 着色器 <code>Universal Render Pipeline/Lit</code>
+包：URP 17.3.0 + ugui 2.0.0 + 8 个 modules</p>
+<blockquote>
+<p><strong>结论</strong>：Tripo 骨架 → Unity Humanoid 映射无问题。</p>
+</blockquote>
+<h3>已验证为不可用的路径</h3>
+<p><strong>batchmode 下 Play Mode 动画不驱动骨骼。</strong> 实测 <code>anim.Play(name, 0, t)</code> + <code>anim.Update(0f)</code> 连续 25 帧采样，手骨世界坐标恒为 <code>-20.2654,-22.6124,11.9057</code>，完全不变。</p>
+<p>→ <strong>Unity 侧「动画播放时武器是否跟手」必须用有图形界面的实例验证，不能用 batchmode 结论代替。</strong></p>
+<h3>batchmode 操作要点</h3>
+<ul>
+<li><code>-logFile</code> 存在<strong>命名竞态</strong>：Unity 有时写到 <code>probe.log</code> 而非指定名 → 跑完用
+<code>Get-ChildItem &lt;dir&gt; | Sort-Object LastWriteTime -Descending | Select -First 1</code> 取最新日志。</li>
+<li><code>$LASTEXITCODE</code> 经常为空 → <strong>判定成败看日志与产物文件，不看退出码</strong>。</li>
+<li>首次导入 116 万顶点网格耗时可观（本次约 10 分钟）→ 需轮询进程，不能假设立即返回。</li>
+<li><code>-nographics</code> 时 EEVEE 渲染不可用，但本探针只做数据读取，不受影响。</li>
+</ul>
+</section><section id="tripo" class="chapter"><h2><small>06</small>Tripo 离线资产审计</h2><p>全部 <strong>PASS</strong>，SHA256 已记录：</p>
+<div aria-label="Tripo 离线资产审计数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">资产</th>
+<th scope="col">字节</th>
+<th scope="col">SHA256</th>
+<th scope="col">读出结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RawExport\HeroA_WR_Pilot01_Raw.glb</code></td>
+<td>2,280,248</td>
+<td><code>ab1803c3…</code></td>
+<td>1 mesh，30,394 顶点，48,570 面，<strong>0 顶点组</strong>（未绑定），贴图 2048² packed</td>
+</tr>
+<tr>
+<td><code>RawRigExport\HeroA_WR_Pilot01_Rig.glb</code></td>
+<td>3,033,080</td>
+<td><code>ddfbf13e…</code></td>
+<td>Armature <strong>41 骨</strong> + mesh 30,530 顶点 / 48,570 面 / <strong>33 顶点组</strong>，贴图 2048² packed</td>
+</tr>
+<tr>
+<td><code>Repair02_20261203\Sources\…Raw.glb</code></td>
+<td>2,280,248</td>
+<td><code>ab1803c3…</code></td>
+<td>与主副本<strong>哈希一致</strong>（工作副本完整）</td>
+</tr>
+<tr>
+<td><code>Repair02_20261203\Sources\…Rig.glb</code></td>
+<td>3,033,080</td>
+<td><code>ddfbf13e…</code></td>
+<td>与主副本<strong>哈希一致</strong></td>
+</tr>
+<tr>
+<td><code>Repair02_20261203\Sources\motion.fbx</code></td>
+<td>2,604,028</td>
+<td><code>656aecfe…</code></td>
+<td>Armature 41 骨 + mesh 24,381 顶点 / 48,570 面 / 30 顶点组，动作 <code>Armature|chop</code> <code>|idle</code> <code>|walk</code></td>
+</tr>
+<tr>
+<td><code>…fbm\HeroA_Pilot01_Repair01_Motions_FBX_basecolor.jpg</code></td>
+<td>722,993</td>
+<td>—</td>
+<td>贴图文件</td>
+</tr>
+<tr>
+<td><code>弯刀.glb</code>（弯刀）</td>
+<td>69,899,836</td>
+<td><code>37f81884…</code></td>
+<td>1 mesh，<strong>1,163,010 顶点</strong> / 1,933,798 面，UV <code>UVMap</code>，贴图 <strong>8192² packed</strong>，<strong>0 顶点组</strong>（无骨骼）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>路径勘误（重要）</h3>
+<p>先前引用过 <code>RawRigExport\HeroA_WR_Pilot01_Raw.glb</code> —— <strong>该文件不存在</strong>。
+<code>Raw</code> 与 <code>Rig</code> 分属两个目录：</p>
+<ul>
+<li><code>RawExport\HeroA_WR_Pilot01_Raw.glb</code> ← 原始未绑定网格</li>
+<li><code>RawRigExport\HeroA_WR_Pilot01_Rig.glb</code> ← 带骨骼版本</li>
+</ul>
+<h3>关键比对结论</h3>
+<ul>
+<li><strong>Rig GLB 与官方 motion FBX 是同一套网格</strong>：面数同为 48,570；先前已用面心坐标做过 1:1 匹配（48,570/48,570 命中，平移量 −0.000167658 / 0.000137162 / 0.000609704）。顶点差异 30,530 vs 24,381 来自 FBX 导出时的点合并。</li>
+<li><strong>动作名来源</strong>：FBX 内为 <code>Armature|chop</code> / <code>Armature|idle</code> / <code>Armature|walk</code>；每次 Blender 导出 FBX 都会重复叠加 <code>Armature|</code> 前缀（Repair02B → 2 层，Repair02C → 4 层）。<strong>导出时必须修正</strong>。</li>
+</ul>
+<h3>弯刀与英雄的比例</h3>
+<div aria-label="Tripo 离线资产审计数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">项</th>
+<th scope="col">弯刀 GLB</th>
+<th scope="col">英雄 FBX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长轴</td>
+<td>Y，0.9808 m</td>
+<td>最大维 0.9808 m</td>
+</tr>
+<tr>
+<td>单位</td>
+<td>m（与英雄一致）</td>
+<td>m</td>
+</tr>
+</tbody>
+</table></div>
+<p>→ <strong>单位天然匹配，无需缩放。</strong></p>
+</section><section id="scope" class="chapter"><h2><small>07</small>权限与操作边界</h2><div aria-label="权限与操作边界数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">约束</th>
+<th scope="col">状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保护 Unity 主工程</td>
+<td>✅ <strong>遵守</strong>。本次仅新增 <code>Reports\Stage046\Opus_Environment_Audit\</code>；<code>Assets/</code>、<code>Packages/manifest.json</code> 未被写入</td>
+</tr>
+<tr>
+<td>不修改任何原始模型</td>
+<td>✅ <strong>遵守</strong>。原始 GLB / FBX 的 SHA256 已记录，前后一致</td>
+</tr>
+<tr>
+<td>不消耗 Tripo 额度</td>
+<td>✅ <strong>遵守</strong>。仅离线读取已下载资产，未调用在线 API</td>
+</tr>
+<tr>
+<td>不产生付费操作</td>
+<td>✅ <strong>遵守</strong></td>
+</tr>
+<tr>
+<td>不使用弯刀 GLB 的未知授权</td>
+<td>⚠️ <strong>待确认</strong>。素材来源与授权范围未在项目内记录</td>
+</tr>
+</tbody>
+</table></div>
+<h3>本次对主工程的唯一写入</h3>
+<pre><code>Reports/Stage046/Opus_Environment_Audit/
+</code></pre>
+<p>纯新增目录，<strong>不含任何 <code>Assets/</code> 或 <code>Packages/</code> 改动</strong>，不影响 <code>Stage 04.5.1 Candidate08</code> gameplay 基线。</p>
+</section><section id="evidence" class="chapter"><h2><small>08</small>诊断截图</h2><p>Opus 使用 Blender EEVEE 渲染了四组对照图。选择图片可查看 1,000 × 1,000 像素原图。</p><h3>英雄基线模型</h3><p>静止姿态下查看角色轮廓，以及大剑相对背部的位置。</p><div class="pair"><figure><a href="assets/01_hero_full_rest_front.png" aria-label="查看英雄基线模型（正面）原图"><img src="assets/01_hero_full_rest_front.png" width="1000" height="1000" loading="lazy" alt="英雄基线模型，正面"></a><figcaption>正面</figcaption></figure><figure><a href="assets/01_hero_full_rest_iso.png" aria-label="查看英雄基线模型（四分之三视角）原图"><img src="assets/01_hero_full_rest_iso.png" width="1000" height="1000" loading="lazy" alt="英雄基线模型，四分之三视角"></a><figcaption>四分之三视角</figcaption></figure></div><h3>破碎剑体</h3><p>隔离 Sword 分类的 1,491 个顶点后，可以看到剑体的孔洞和断裂边缘。</p><div class="pair"><figure><a href="assets/02_broken_sword_isolated_front.png" aria-label="查看破碎剑体（正面）原图"><img src="assets/02_broken_sword_isolated_front.png" width="1000" height="1000" loading="lazy" alt="破碎剑体，正面"></a><figcaption>正面</figcaption></figure><figure><a href="assets/02_broken_sword_isolated_iso.png" aria-label="查看破碎剑体（四分之三视角）原图"><img src="assets/02_broken_sword_isolated_iso.png" width="1000" height="1000" loading="lazy" alt="破碎剑体，四分之三视角"></a><figcaption>四分之三视角</figcaption></figure></div><h3>R_ToeBase 主导区域</h3><p>脚趾骨主导的区域包含剑体。权重统计显示，1,250 个剑体顶点以这根骨骼为主。</p><div class="pair"><figure><a href="assets/03_toebase_dominant_isolated_front.png" aria-label="查看R_ToeBase 主导区域（正面）原图"><img src="assets/03_toebase_dominant_isolated_front.png" width="1000" height="1000" loading="lazy" alt="R_ToeBase 主导区域，正面"></a><figcaption>正面</figcaption></figure><figure><a href="assets/03_toebase_dominant_isolated_iso.png" aria-label="查看R_ToeBase 主导区域（四分之三视角）原图"><img src="assets/03_toebase_dominant_isolated_iso.png" width="1000" height="1000" loading="lazy" alt="R_ToeBase 主导区域，四分之三视角"></a><figcaption>四分之三视角</figcaption></figure></div><h3>R_Hand 主导区域</h3><p>右手主导区域主要呈现前臂，缺少完整刃部。</p><div class="pair"><figure><a href="assets/04_rhand_dominant_isolated_front.png" aria-label="查看R_Hand 主导区域（正面）原图"><img src="assets/04_rhand_dominant_isolated_front.png" width="1000" height="1000" loading="lazy" alt="R_Hand 主导区域，正面"></a><figcaption>正面</figcaption></figure><figure><a href="assets/04_rhand_dominant_isolated_iso.png" aria-label="查看R_Hand 主导区域（四分之三视角）原图"><img src="assets/04_rhand_dominant_isolated_iso.png" width="1000" height="1000" loading="lazy" alt="R_Hand 主导区域，四分之三视角"></a><figcaption>四分之三视角</figcaption></figure></div></section><section id="geometry" class="chapter"><h2><small>09</small>Hero A 几何与骨骼诊断</h2><blockquote>
+<p>详细推导见 <code>qa_data/</code> 下的 JSON（38 份修复期 QA 数据）。</p>
+</blockquote>
+<ol>
+<li><strong>轴向纠错</strong>：Z 才是向上轴，Y 是深度轴。早前用 <code>y &lt; -0.02</code> 选剑，误把小腿 541 / 大腿 442 / 前臂 1,068 顶点纳入 → 由此产生的 Repair02C「刚性通过」指标<strong>作废</strong>。</li>
+<li><strong>真实剑体</strong>：Sword 类 2,673 面 / 1,491 顶点；bbox x[−0.193,−0.065] y[−0.490,−0.063] z[0.032,0.321]；长轴 0.496 m；<strong>斜挎在背后</strong>。</li>
+<li><strong>绑定错误</strong>：1,250/1,491 顶点绑在 <code>R_ToeBase</code>，仅 241 在 <code>R_Hand</code>；最近骨骼统计 R_ToeBase 1,277 / R_Hand 3。</li>
+<li><strong>几何破碎</strong>：剑体有孔洞、断裂边缘、游离碎片，无完整刃线与护手 → <strong>权重修复不可能解决</strong>。</li>
+<li><strong>拓扑安全</strong>：剑与身体 <strong>0 共享边、0 共享顶点</strong> → 可干净切除；删除 Sword 2,673 面 + 握柄带 259 面后留 <strong>712 条边界边</strong>（需填补，方法见 §2.3）。</li>
+<li><strong>握柄带性质</strong>：距手骨最小 0.104 m，无顶点落在 5 cm 内，221/1,610 手部主导顶点属前臂段 → <strong>是武器护手，不是手部</strong>，可安全切除。</li>
+<li><strong>握柄带删除后仍需处理</strong>：原「Uncertain」带 4,291 面中仅 259 面与剑直接相邻，其余 4,032 面属身体/前臂/腿，<strong>不可整体删除</strong>。</li>
+</ol>
+<aside class="note"><b>共享顶点统计的对象</b><p>QA 数据中，Sword 与 Body 之间为 0 个共享顶点；Sword 与 Uncertain 之间为 296 个。切除试验记录了 175 个剑体顶点仍与其余网格相连。</p></aside></section><section id="alternatives" class="chapter"><h2><small>10</small>替代工具与执行方案</h2><h3>Blender MCP 连接器（不可用）</h3>
+<p><strong>实测</strong>：端口 9876 <code>ConnectionRefusedError</code>；connector 报错 <em>"Blender executable not found at 'blender'. Set BLENDER_PATH"</em>。</p>
+<p><strong>替代方案（已验证可用）</strong>：直接 CLI 调用。脚本已保存于 <code>scripts/</code>，运行方式：</p>
+<pre><code class="language-powershell">$b = "blender.exe"
+&amp; $b --background --factory-startup --python &lt;script.py&gt; &gt; &lt;log.txt&gt; 2&gt;&amp;1
+Get-Content &lt;log.txt&gt; | Select-String "JSON_START" -Context 0,200
+</code></pre>
+<p>若需恢复 MCP：设置环境变量 <code>BLENDER_PATH</code> 指向 blender.exe，并启动带插件的交互实例（插件 v1.0.0 已装，<code>use_online_access=True</code>），再重连 9876。</p>
+<h3>Unity MCP bridge（不可用）</h3>
+<p><strong>实测</strong>：端口 6400 无监听，MCP for Unity 未安装。</p>
+<p><strong>替代方案（已验证可用）</strong>：batchmode 探针工程。完整可运行脚本见 <code>scripts/cap_unity_probe.cs</code>：</p>
+<pre><code class="language-powershell">$unity = "Unity.exe"
+$probe = "HeroA_Repair02C_Probe"
+&amp; $unity -batchmode -nographics -projectPath $probe `
+         -executeMethod OpusCapProbe.Run -quit -logFile "$probe\Logs\opuscap.log"
+</code></pre>
+<p>需要<strong>交互式 Play Mode 验证</strong>时：手动打开探针工程（非 batchmode），用 Animation 窗口播放 chop/idle/walk，逐帧观察武器与手的位置关系，截图记录。</p>
+<h3>Tripo 在线 API / 重新生成（未授权、未验证）</h3>
+<p>当前全部工作基于<strong>已下载的离线资产</strong>。若需在线重生成大剑：</p>
+<ol>
+<li>需用户明确授权消耗 Tripo 额度；</li>
+<li>本环境未验证 Tripo API 的认证方式与调用可行性。</li>
+</ol>
+<h3>交给 Codex / Blender 执行的脚本清单</h3>
+<div aria-label="替代工具与执行方案数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">脚本</th>
+<th scope="col">用途</th>
+<th scope="col">执行方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/cap_blender_probe.py</code></td>
+<td>Blender 基础能力（导入/导出/降面/渲染引擎/写文件）</td>
+<td><code>blender --background --factory-startup --python</code></td>
+</tr>
+<tr>
+<td><code>scripts/cap_blender_probe2.py</code></td>
+<td>Blender 5.2 Action API 形态、bmesh 删面、顶点组、numpy</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>scripts/cap_blender_holes3.py</code></td>
+<td><strong>破洞填补算子对比实测</strong>（推荐直接复用）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>scripts/cap_tripo_assets.py</code></td>
+<td>Tripo 资产读取 + SHA256 审计</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>scripts/cap_tripo_assets2.py</code></td>
+<td>Raw/Rig 真实路径补测</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>scripts/gen_evidence_screens.py</code></td>
+<td>证据截图生成</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>scripts/cap_unity_probe.cs</code></td>
+<td>Unity 能力探针（batchmode）</td>
+<td><code>unity -batchmode -executeMethod OpusCapProbe.Run</code></td>
+</tr>
+<tr>
+<td><code>scripts/repair_tools/*.py</code></td>
+<td>38 个历史修复期 QA 脚本（可复用）</td>
+<td><code>blender --background --python</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="archive" class="chapter"><h2><small>11</small>原报告附件清单</h2><p>Opus 交付时的附件包共 124 个文件。下表按磁盘目录实点；QA 文件同时含有 JSON 与 TXT。原件、日志和历史修复脚本可在项目的本地报告目录中查阅。</p>
+<div aria-label="原报告附件清单数据表" class="tablebox" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">归档内容</th>
+<th scope="col" style="text-align:right">数量</th>
+<th scope="col">内容说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主文档</td>
+<td style="text-align:right">2</td>
+<td>Markdown 原报告与内嵌截图的独立 HTML</td>
+</tr>
+<tr>
+<td>screenshots</td>
+<td style="text-align:right">8</td>
+<td>4 组同一模型状态的正面与四分之三视角</td>
+</tr>
+<tr>
+<td>qa_data</td>
+<td style="text-align:right">46</td>
+<td>32 份 JSON、14 份 TXT，含 Unity 能力输出、姿态采样、分区、拓扑和权重复核</td>
+</tr>
+<tr>
+<td>scripts</td>
+<td style="text-align:right">58</td>
+<td>12 个顶层脚本及 46 个历史修复脚本</td>
+</tr>
+<tr>
+<td>logs</td>
+<td style="text-align:right">10</td>
+<td>9 份运行日志及 1 份文件清单</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="conclusions" class="chapter"><h2><small>12</small>审计结论与待确认事项</h2><ol>
+<li><strong>本机环境足以完成 Hero A 武器替换的全流程</strong>：Blender 5.2.5 CLI、Unity batchmode、本地文件 I/O、Python、Tripo 资产离线读取 —— 全部实测通过。</li>
+<li><strong>两条已确认的阻塞点</strong>：
+<ul>
+<li>Unity batchmode <strong>不能</strong>验证动画姿态 → 需交互式实例复核；</li>
+<li>Blender MCP / Unity MCP <strong>当前不可用</strong> → 已提供等效 CLI 方案。</li>
+</ul>
+</li>
+<li><strong>一处路径勘误</strong>：<code>RawRigExport\…_Raw.glb</code> 不存在，正确为 <code>RawExport\…_Raw.glb</code>。</li>
+<li><strong>破洞填补已有实测可行方案</strong>：推荐 <code>bmesh.ops.triangle_fill</code>（边界边 520→149）。</li>
+<li><strong>动作名前缀问题已定位</strong>：Blender 导出 FBX 会叠加 <code>Armature|</code>，需在导出时清理为 <code>chop</code> / <code>idle</code> / <code>walk</code>。</li>
+<li><strong>原任务性质已改变</strong>（用户已决策）：不是权重修复，而是用完整 <code>弯刀.glb</code> 替换破碎大剑；右手单手持握、刀尖朝后下方；单位天然匹配无需缩放。</li>
+<li><strong>待确认</strong>：弯刀面数预算、破洞填补策略、是否升级为大剑形制（路线 B）、弯刀 UV/贴图是否需适配 URP Lit、弯刀素材授权范围。</li>
+</ol>
+</section></article></div>
+</div></main>
+<footer><div class="frame row"><b>CrystalLine</b><span>Stage 046 · 技术美术环境审计</span><a href="#top">返回顶部</a></div></footer>
+<script>
+const menu=document.querySelector('.mobiletoc');
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
+const links=[...document.querySelectorAll('.sidebar a')];
+const chapters=links.map(link=>document.getElementById(link.hash.slice(1)));
+let queued=false;
+function mark(){let index=chapters.findLastIndex(el=>el.getBoundingClientRect().top<=155);if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-4)index=chapters.length-1;links.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});queued=false;}
+function update(){if(!queued){queued=true;requestAnimationFrame(mark);}}
+if(Array.prototype.findLastIndex){addEventListener('scroll',update,{passive:true});addEventListener('resize',update);mark();}
+</script></body></html>
