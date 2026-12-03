@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CrystalLine｜首席游戏技术架构师与环境美术总监｜阶段性工作进展报告</title>
+<meta name="description" content="CrystalLine 首席游戏技术架构师与环境美术总监阶段快照，包含 Hero A 弯刀替换、斯维因历史资产、Stage 05B 地图方案、实测记录与待决事项。">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/report.css"></head><body id="top">
+<a class="skip" href="#overview">跳至报告正文</a>
+<header class="top"><div class="container bar"><a class="brand" href="#top"><i aria-hidden="true"></i>CrystalLine</a><span class="suite">项目研发记录</span><nav aria-label="报告操作"><a href="#next">下一阶段</a><a href="CrystalLine_ChiefArchitect_Progress_Report.md" download>下载 Markdown</a></nav></div></header>
+<main>
+<div class="mast"><div class="container mastgrid"><div class="mastcopy">
+<p class="eyebrow">OPUS 5.5 <span>/</span> 工作快照</p>
+<p class="role">首席游戏技术架构师与环境美术总监</p><h1>阶段性工作<br>进展报告</h1>
+<p class="deck">Hero A 的静态换刀候选已交付。右手握持路线待定，Stage 05B 已完成设计与工程准备。</p>
+<p class="stamp">统计截止 <time datetime="2026-12-03T19:04:47+08:00">2026-12-03 19:04:47</time><span>北京时间</span></p></div>
+<figure class="mastfig"><img src="assets/hero-candidate.webp" alt="Hero A 在 Blender 中的末次静态审阅视图"><figcaption>Hero A · Repair03 <span>静态审阅候选</span></figcaption></figure>
+</div></div>
+<div class="container">
+<div class="highlights"><div><strong>22,998</strong><span>当前弯刀三角面 · 预算 12,000</span></div><div><strong>26</strong><span>末次 Blender 静态诊断图</span></div><div><strong>v1.1</strong><span>已接收的地图美术设计包</span></div></div>
+<details class="mobile"><summary>报告目录</summary><nav aria-label="移动端章节目录"><a href="#overview">工作概览</a><a href="#architecture">技术架构</a><a href="#hero-a">Hero A · 泰达米尔</a><a href="#hero-b">Hero B · 斯维因</a><a href="#stage-05b">Stage 05B · 地图</a><a href="#pipeline">工具与交接</a><a href="#risks">问题与风险</a><a href="#next">下一阶段</a><a href="#sources">证据与前序报告</a></nav></details>
+<div class="layout"><aside><div class="stick"><p class="smallhead">报告目录</p><nav aria-label="章节目录"><a href="#overview">工作概览</a><a href="#architecture">技术架构</a><a href="#hero-a">Hero A · 泰达米尔</a><a href="#hero-b">Hero B · 斯维因</a><a href="#stage-05b">Stage 05B · 地图</a><a href="#pipeline">工具与交接</a><a href="#risks">问题与风险</a><a href="#next">下一阶段</a><a href="#sources">证据与前序报告</a></nav></div></aside><article>
+<div class="readnote"><b>阅读范围</b><p>统计截止于 <strong>2026-12-03 19:04:47（北京时间）</strong>。本次覆盖 MiniMax Design 中以指定标题启动的第 7 轮，以及随后获准开工的第 8 轮，直至 Opus 提出握持路线与 Unity 时段两个待决事项。两轮可见消息、两份 v1.1 方案和落盘 QA 已交叉核对。报告中的“5.5”沿用任务名称；桌面消息文本未附独立的模型运行版本回执。</p>
+</div>
+<section id="overview" class="chapter"><h2>本轮概览</h2><p><strong>Hero A 已有可以审阅的静态替换模型。</strong> 弯刀已重建为闭合网格并挂到右手骨，原始右手缺少成形的握拳孔，近景仍可见手柄穿插。Opus 的最后一条回复正在等握持路线和 Unity 使用时段。Stage 05B 已交付地图设计包并有工程准备数据，正式场景尚未落盘。角色 B 在本轮启动指令中没有单独生产任务。</p>
+<div aria-label="本轮概览数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">状态</th>
+<th scope="col">对象</th>
+<th scope="col">截止时刻的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="pill done">已完成·有证据</span></td>
+<td>两份方案交接、Hero A 静态候选</td>
+<td>两份 v1.1 Markdown、候选 FBX、26 张末次诊断图在 Design 与工程两处逐字节一致，共 29 对文件</td>
+</tr>
+<tr>
+<td><span class="pill design">方案已定·待实施</span></td>
+<td>Hero A 材质、分级细节；地图视觉与性能预算</td>
+<td>冷银刀身与暗红刃线、4k/1.2k LOD；独立地图场景、450k 三角面和建筑剪影已写入方案</td>
+</tr>
+<tr>
+<td><span class="pill active">进行中·未验收</span></td>
+<td>任务包 A 的武器替换</td>
+<td>已有 BLEND 和无动画 FBX；当前停在静态评审，Opus 倾向保留轻微穿插，尚待负责人决定</td>
+</tr>
+<tr>
+<td><span class="pill blocked">未启动或阻塞</span></td>
+<td>新武器动作验收、05B 正式装配、Hero B 新制作</td>
+<td>新 FBX 明确无动画；目标地图场景未找到；本轮没有 Hero B 新生成或导入回执</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>职责与范围。</strong> Opus 统筹角色、环境、3D 资产、动画质量和最终 Unity 表现。用户明确要求先出 A、B 两个方案，再先做任务包 A 的弯刀减面、定向与骨骼挂接。这里的“任务包 B”指地图；Hero B 指斯维因。依据为本轮启动消息、制作指令及两条 Opus 回复。</p>
+<div aria-label="本轮概览数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">当日时间</th>
+<th scope="col">已发生的工作</th>
+<th scope="col">对应证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17:39:15 / 17:39:23</td>
+<td>Hero A、地图两份 v1.1 方案写入工程，同时交付 Design</td>
+<td>A、M</td>
+</tr>
+<tr>
+<td>17:40:42</td>
+<td>地图版本交接、锚点、复用表与制作准备报告落盘</td>
+<td>M1–M4、M7</td>
+</tr>
+<tr>
+<td>17:43:26 至 18:04:42</td>
+<td>弯刀解析、碎片与重复顶点排查；得到第一版减面网格</td>
+<td>首次弯刀分析、A1、制作回复</td>
+</tr>
+<tr>
+<td>18:35:19</td>
+<td>改用体素重建，通过弯刀静态拓扑检查</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>18:47:11 至 18:48:07</td>
+<td>按连通壳清除旧大剑、筛查残留，重导出并回读最新静帧</td>
+<td>A3–A6</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="architecture" class="chapter"><h2>游戏技术架构</h2><p>游戏为 3D 单路 1v1 MOBA。Stage 04.5.1 Candidate08 是正式玩法基线，Stage 05A 是地图灰盒基线。Unity 6.3 LTS 实际工程版本为 6000.3.29f1，使用 URP 17.3。角色工作副本、独立导入探针与正式场景分开，图形效果和玩法回归分别验收。</p>
+<div aria-label="游戏技术架构数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">层级</th>
+<th scope="col">已有验证</th>
+<th scope="col">本轮尚需验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资产生产</td>
+<td>Blender 5.2.5 CLI 实际执行了网格分析、体素重建、骨骼父子挂接、导出和静帧重读</td>
+<td>带动画 FBX 的关键帧，武器 12k 预算、LOD 与材质交付</td>
+</tr>
+<tr>
+<td>Unity 角色</td>
+<td>前轮独立探针验证了 3 个历史 FBX 的 Humanoid 映射；batchmode 采样曾连续 25 帧读出相同手骨坐标</td>
+<td>本轮无动画候选的独立导入、后续带动画版本的 Avatar、动作名、跟手和穿插；需图形界面的 Play Mode</td>
+</tr>
+<tr>
+<td>地图与玩法</td>
+<td>05A 的 24 对配对对局、102,993 条归一化事件一致；801 个 Unity 文件经标签还原核对，无差异</td>
+<td>05B 美术替换后的锚点、两侧高地遮挡、24 对回归和目标设备帧率</td>
+</tr>
+<tr>
+<td>工具接口</td>
+<td>本轮使用本地文件、Python、Blender CLI；启动指令引用前轮两项 MCP 不可用记录</td>
+<td>本轮未获取 MCP 恢复或新的交互式 Unity 验收记录</td>
+</tr>
+</tbody>
+</table></div>
+<p>计划仅替换建筑的视觉子树，沿用原碰撞、塔根节点、命中点、发射点、兵线与相机。新增美术场景使用独立 GUID，可变资产在 05B 工作区交接。工程依据见 M2、M4、M5、M6、M8、M9。</p>
+</section>
+<section id="hero-a" class="chapter"><h2>Hero A｜腥红之月泰达米尔</h2><p><strong>静态模型已导出，握持仍待决策。</strong> 旧大剑的几何已经破碎。制作轮使用既有 Tripo 弯刀和原有英雄输入，所有迭代在 Repair03 工作副本进行。此前 Repair02C 的刚性结论已因选错轴而撤回。</p>
+<div aria-label="Hero A｜腥红之月泰达米尔数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">检查项</th>
+<th scope="col">实际结果</th>
+<th scope="col">状态与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tripo 来源</td>
+<td>原刀 1,163,010 个顶点、1,933,798 面，单套 UV、8192² 底色图、0 顶点组。原始导入出现 8,359 个独立岛</td>
+<td>已完成离线读取。未取得本轮重新调用 Tripo 生成模型的记录。A、制作回复</td>
+</tr>
+<tr>
+<td>早期减面</td>
+<td>一版记录 11,607 面；后续候选的 11,606 面对应 15,482 条边界边，黑斑和破洞经 QA 确认</td>
+<td>达到过数量目标，质量未通过。A1、制作回复</td>
+</tr>
+<tr>
+<td>弯刀重建</td>
+<td>0.8 mm 体素重建后 11,499 顶点、22,998 三角面、0 边界边、0 非流形边、正体积</td>
+<td>拓扑已验证；仍比 v1.1 的 12,000 面目标多 10,998 面。A2</td>
+</tr>
+<tr>
+<td>英雄与旧剑</td>
+<td>364 个连通壳中删除 18 个武器壳、4,876 面，英雄剩 43,694 面。旧剑包围盒内仍有 345 个与身体相连的顶点，其中 263 个由脚趾骨主导；末次清扫删除 0 面</td>
+<td>分离与残留检查已执行。Opus 报告称残留在末次渲染中不可见。A3–A5</td>
+</tr>
+<tr>
+<td>实际缩放与挂接</td>
+<td>v1.1 的“无需缩放”已在执行中纠正。弯刀缩放 0.54，按工程比例换算长 1.061 m，约为身高 60%；刀尖离地约 0.034 m。以 Armature 的 R_Hand 作骨父级，矩阵残差约 1.19 × 10⁻⁷</td>
+<td>已验证静态空间关系。0.615 m 向下、0.684 m 向后为比例换算值；Unity 动画实测待做。A3、A5、制作回复</td>
+</tr>
+<tr>
+<td>产物与画面</td>
+<td>末次回读含骨架、英雄和弯刀三对象。排除了默认立方体与代理球干扰，26 张单视角结果含分色、普通材质、握持及右手隔离图。输出 BLEND 和 FBX；本版无动画</td>
+<td>可审阅。Design 末次目录名为 grip_views_v26，沿用 v24 文件名前缀，已按内容核对。A5、A6</td>
+</tr>
+</tbody>
+</table></div>
+<div class="photos multi3"><figure><a href="assets/hero-candidate.webp"><img alt="Hero A 静态候选，Blender 普通材质审阅视图" height="1100" loading="lazy" src="assets/hero-candidate.webp" width="900"/></a><figcaption>Hero A 静态候选，Blender 普通材质审阅视图</figcaption></figure><figure><a href="assets/hero-grip.webp"><img alt="Hero A 握持近景，分色用于观察柄与手的空间关系" height="1100" loading="lazy" src="assets/hero-grip.webp" width="900"/></a><figcaption>Hero A 握持近景，分色用于观察柄与手的空间关系</figcaption></figure><figure><a href="assets/hero-hand.webp"><img alt="Hero A 右手隔离，来源为末次回读的拳部诊断图" height="1100" loading="lazy" src="assets/hero-hand.webp" width="900"/></a><figcaption>Hero A 右手隔离，来源为末次回读的拳部诊断图</figcaption></figure></div>
+
+
+<p><strong>为什么还要选路线。</strong> Opus 在原始 Rig 上报告全身 11,896 条边界边，右手区域 650 条，填补试验仅消去 71 条。右手的 782 面独立壳靠近掌心，沿既定刀轴的 16 个方向采样没有得到成形握拳孔。继续微调挂点无法补出缺失的手掌几何。此前版本记录的交叠顶点数仅适用于该版本，当前候选的动态穿插程度仍待检查。</p>
+<div aria-label="Hero A｜腥红之月泰达米尔数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">路线</th>
+<th scope="col">Opus 给出的取舍</th>
+<th scope="col">决策状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · 保留当前穿插</td>
+<td>维持后下刀向，接受生产候选的近景穿插；拟在 Unity 中评估材质与后处理能否遮蔽</td>
+<td>Opus 首选，负责人尚未批准</td>
+</tr>
+<tr>
+<td>B · 单独重做右手</td>
+<td>雕刻闭合手型并重新蒙皮，工作量高</td>
+<td>备选</td>
+</tr>
+<tr>
+<td>C · 更换 Tripo 源</td>
+<td>新手型完整度未知，需重跑减面和定向</td>
+<td>备选，未发起新生成</td>
+</tr>
+<tr>
+<td>D · 顺手型改刀向</td>
+<td>烘焙姿态的空腔轴偏离既定方向约 47°，会改变已确认的轮廓</td>
+<td>备选，需重新批准刀向</td>
+</tr>
+</tbody>
+</table></div>
+<p>左手自然下垂握拳、无副手道具，属于已确认决定。冷银刀身、暗红刃线、Emission 0.6 是材质规格。当前已有 PBR 审阅渲染；1024² BaseColor、Normal、ORM 交付、材质槽与 LOD 仍列在 Opus 下一步清单。依据见第 7、8 轮消息、A、A2–A7。</p>
+</section>
+<section id="hero-b" class="chapter"><h2>Hero B｜绝代智将斯维因</h2><p><strong>已有可玩资产，本轮未取得新的斯维因制模或集成记录。</strong> 12 月 1 日的多视角核验和 12 月 2 日的工程资产回答的是两个不同问题。</p>
+<div aria-label="Hero B｜绝代智将斯维因数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">对象</th>
+<th scope="col">可证实的进展</th>
+<th scope="col">仍缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wild Rift 参考</td>
+<td>同一展示序列取得近正、绿臂左侧、近背和普通右臂斜侧四个观察角度。可辨长蓝羽披、金色背饰和绿色左臂</td>
+<td>该参考包获准作为生成输入的组合为 0 套。普通右手、披风内侧、背腰后腿、羽根连接和独立乌鸦的翼下与爪部仍有遮挡。B1</td>
+</tr>
+<tr>
+<td>历史可玩模型</td>
+<td>工程已有 HeroB_Playable01.fbx 与角色 Prefab。修复记录保留 41 根原骨，增加两条三节披风链，调整胸甲和腿甲，右肩有简化乌鸦；角色身体记录 49,052 三角面</td>
+<td>既有报告仍记载披风为烘焙摆动、袖甲连接偏硬、极端收招时绿臂可能局部拉伸。B2、B3</td>
+</tr>
+<tr>
+<td>本轮新制作</td>
+<td>启动消息划定 Hero A 与地图两个任务包，未发现本轮 Hero B 新模型、动作、Tripo 任务回执或新版 Unity 验收</td>
+<td>若另行排期，先补缺失角度与输入核验，复查既有模型的左臂收招、披风和乌鸦，再判断需要改动的部位</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="assets/swain-baseline.webp"><img alt="历史工程截图：Stage 04.5 的斯维因左臂连接复核，非本轮新增资产" height="720" loading="lazy" src="assets/swain-baseline.webp" width="1280"/></a><figcaption>历史工程截图：Stage 04.5 的斯维因左臂连接复核，非本轮新增资产</figcaption></figure>
+</section>
+<section id="stage-05b" class="chapter"><h2>Stage 05B｜地图美术</h2><p><strong>设计与工程准备已交接。</strong> 地图设计包 v1.0、v1.1 均有收件记录与哈希。v1.1 确认可以新建 Stage05_Art.unity，沿用 Stage05_Greybox.unity 的坐标和玩法结构。截至快照，工程中仅查到灰盒场景，未取得 05B 正式场景、成套新塔或新地表的制作回执。</p>
+<figure><a href="assets/greybox.webp"><img alt="已验收的 Stage 05A 灰盒全景，供正式美术替换前对照" height="900" loading="lazy" src="assets/greybox.webp" width="1600"/></a><figcaption>已验收的 Stage 05A 灰盒全景，供正式美术替换前对照</figcaption></figure>
+<div aria-label="Stage 05B｜地图美术数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">部位</th>
+<th scope="col">Unity 实测基线</th>
+<th scope="col">05B 已设计、待实施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双方基地与天际线</td>
+<td>喷泉 X=±39、核心 X=±34；每侧三座塔加一颗核心</td>
+<td>基地用暖灰砌石、铜金边与阵营色；基地墙、喷泉及高低错落的蓝紫水晶簇建立轮廓</td>
+</tr>
+<tr>
+<td>P1 高地</td>
+<td>塔根 X=±25.84，现有高 3.89 m；核心高 4.35 m。蓝红 P1 镜头分别有 19/383、8/273 个采样位置胸部被遮</td>
+<td>拟用 6–7 m 方尖碑和 8–9 m 核心；先以同机位复查前排兵和血条。高差用入口斜肩、门标和护墙表达，保留 Y=0 战斗平面</td>
+</tr>
+<tr>
+<td>中央石道与地形</td>
+<td>地图半长 42.4 m，中段宽 13.6 m、基地宽 18 m；15 个路点、43 个碰撞体</td>
+<td>冷灰蓝石板、中央 2 m 青色地脉、低墙与外缘岩台松林。战斗带内遮挡物设计上限 1.2 m</td>
+</tr>
+<tr>
+<td>防御塔</td>
+<td>外塔、内塔、高地塔 X 分别为 ±8.5、±17.68、±25.84，命中点与炮口有独立的三维锚点</td>
+<td>圆筒外塔、双柱内塔、方尖碑高地塔、水晶簇核心；用轮廓区分功能，视觉发射口对齐原炮口</td>
+</tr>
+<tr>
+<td>光照与材质</td>
+<td>工程准备表列有 10 个既有 URP/Lit 材质</td>
+<td>“水晶峡谷·血月裂隙”采用冷紫主光、冷蓝顶光、暖灰环境和弱补光；拟用强度 1.1 / 0.55 / 0.25、Bloom 阈值 1.1，暗红占比低于 5%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="photos multi2"><figure><a href="assets/blue-p1.webp"><img alt="蓝方 P1 灰盒视角，供拟建高塔的遮挡复测" height="720" loading="lazy" src="assets/blue-p1.webp" width="1280"/></a><figcaption>蓝方 P1 灰盒视角，供拟建高塔的遮挡复测</figcaption></figure><figure><a href="assets/red-p1.webp"><img alt="红方 P1 灰盒视角，需独立复查近侧入口" height="720" loading="lazy" src="assets/red-p1.webp" width="1280"/></a><figcaption>红方 P1 灰盒视角，需独立复查近侧入口</figcaption></figure></div>
+
+<p><strong>复用范围。</strong> reuse.csv 记录了 5 个已核对 GUID、哈希和许可的旧 Prefab，共 68 个实例。Kay Lousberg 的装饰柱、碎石、拱墙、墙柱在 Unity 中分别为 761、788、724、540 三角面；AurynSky 的松树为 240。台账对这五件记录为 CC0-1.0。后续新增模块逐件登记来源与使用范围。Hero A 弯刀的 Tripo 来源记录和地图的 CC0 条目分开核查。</p>
+<p><strong>预算与差异。</strong> 全图目标 ≤450k 三角面，含英雄、小兵和建筑；LOD 切换阈值 45% / 18%，设计上限 28 个材质、贴图 1024²。60 FPS 为目标，源文件中未取得目标设备测量。地图方案有一处将中央半宽写为 9 m；实测是中央 6.8 m、基地 9 m。建筑数量、导入三角面数和塔高也应以工程交接表复核。依据见 M、M1–M9。</p>
+</section>
+<section id="pipeline" class="chapter"><h2>工具协同与文件交接</h2><div aria-label="工具协同与文件交接数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">负责人或工具</th>
+<th scope="col">实际工作</th>
+<th scope="col">交接与验证边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opus 5.5 / MiniMax Design</td>
+<td>审计来源、写两份 v1.1、组织 Blender 批处理、结合视觉反馈纠正尺度和网格，并提交四种握持选择</td>
+<td>已读指定任务的启动、设计回复、制作指令与末次回复；末条明确要求用户决定方向</td>
+</tr>
+<tr>
+<td>Tripo</td>
+<td>提供已有的离线弯刀 GLB 和角色相关资产；生成器标识及源文件哈希用于核对</td>
+<td>本轮无新的在线生成记录。生成器元数据可佐证来源；本轮的新许可台账尚待补录</td>
+</tr>
+<tr>
+<td>Blender 5.2.5 / Python</td>
+<td>实际进行了焊接减面、体素重建、连通壳清理、右手骨挂接、导出与多视角静态 QA</td>
+<td>Repair03 目录有 50 个 Python 文件、45 份 JSON、49 份日志、417 张 PNG；含失败与中间版本，末次回读为 26 张</td>
+</tr>
+<tr>
+<td>Codex / Unity</td>
+<td>已有 05A 灰盒归档与 05B 工程准备交接，包括坐标、遮挡、复用清单和恢复核对</td>
+<td>此处引用已有工程证据。本轮新 FBX 的交互式导入验收，以及 05B 正式场景和性能结果均未取得</td>
+</tr>
+</tbody>
+</table></div>
+<p>Design 的两份方案、1 份候选 FBX 和 26 张末次 PNG 与工程副本逐一比对。FBX 大小为 2,292,620 字节；工作区 BLEND 为 3,299,366 字节。完整文件名、修改时间、相对路径和摘要列在本地原始记录。公开页展示渲染图和汇总数字。</p>
+</section>
+<section id="risks" class="chapter"><h2>当前问题与风险</h2><div aria-label="当前问题与风险数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">问题</th>
+<th scope="col">影响</th>
+<th scope="col">项目处理依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>握拳孔缺失、源手壳破面</td>
+<td>骨父级正确仍可能近景穿插；静帧不能证明动作全程跟手</td>
+<td>先决定 A/B/C/D。避免继续重跑已证明无效的原剑权重修补、握点微调和整身补洞</td>
+</tr>
+<tr>
+<td>水密网格超预算</td>
+<td>从新版直接进引擎会超出武器预算；盲目减面可能重现针状黑斑</td>
+<td>同时核对最终三角面、边界边与轮廓；早期 11,607 面数据不能用作最新版的性能成绩</td>
+</tr>
+<tr>
+<td>新 FBX 无动画</td>
+<td>不能判定三个动作的握持漂移、遮挡、穿模或动作名前缀</td>
+<td>保留历史 FBX 与当前候选的区别；先做动作烘焙与关键帧，再预约 Unity 图形实例</td>
+</tr>
+<tr>
+<td>来源与公开使用范围</td>
+<td>Opus 在设计回复中称弯刀授权已澄清，依据是 Tripo 元数据；专门的 05B 候选台账仍未找到</td>
+<td>保留 Opus 原判断；具体输入来源、平台使用依据与适用范围待登记。外部参考原图与原始模型均未纳入发布包</td>
+</tr>
+<tr>
+<td>地图遮挡、帧率和集成</td>
+<td>拟建高塔高于灰盒；编辑共享材质或碰撞可能改变 05A 表现</td>
+<td>先在独立场景试装、核对两侧 P1、实机测帧并做 24 对回归。已有五件复用模块避免重复筛选</td>
+</tr>
+<tr>
+<td>角色 B 输入不完整</td>
+<td>参考图遮挡可能造成多臂、披风内部或乌鸦结构误判</td>
+<td>保留既有可玩版本；补齐明确缺口后再决定是否启动新一轮生产</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="next" class="chapter"><h2>下一阶段计划</h2><p>以下顺序汇总了 Opus 最后一条回复、两份方案及工程交接要求；负责人列表示对应环节的建议分工。</p>
+<div aria-label="下一阶段计划数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">优先级 / 事项</th>
+<th scope="col">负责人和工具</th>
+<th scope="col">前置条件</th>
+<th scope="col">交付物与完成标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 · 决定握持路线与 Unity 时段</td>
+<td>项目负责人、Opus、Codex</td>
+<td>对照静帧与四种取舍</td>
+<td>记录选定路线、可接受的近景穿插范围、可用图形实例时段；A 目前仅是 Opus 建议</td>
+</tr>
+<tr>
+<td>P1 · 烘焙并验证动作</td>
+<td>Opus / Blender，再交 Codex / Unity</td>
+<td>已选握持方案，使用现有 motion FBX</td>
+<td>导出含 idle、walk、chop 的独立 FBX，清理重复动作名前缀。先检查 Blender 关键帧，再在交互式 Unity 中每个动作取 5 帧，核对刀向、跟手、穿模与跳动</td>
+</tr>
+<tr>
+<td>P1 · 弯刀优化与材质</td>
+<td>Opus / Blender，Codex 复核引擎导入</td>
+<td>利用现有水密候选保留轮廓；确认预算</td>
+<td>达到 LOD0 ≤12k、LOD1 ≤4k、LOD2 ≤1.2k；交付材质槽和 1024² PBR 三通道。确认刃线发光 ≤0.6、网格无异常及贴图引用完整</td>
+</tr>
+<tr>
+<td>P1 · 更新设计与使用记录</td>
+<td>Opus、资产负责人</td>
+<td>引用本轮测量并补齐使用依据</td>
+<td>交付 v1.2，修正缩放、面数和水密结论；弯刀许可台账含来源、输入和适用范围</td>
+</tr>
+<tr>
+<td>P2 · 先做地图剪影试装</td>
+<td>环境美术 / Blender，Codex / Unity</td>
+<td>以 05A 标签和已核对的模块起步；独立场景与时段可用</td>
+<td>外塔、内塔、P1、核心四种可辨剪影；两侧 P1 同机位通过遮挡复验，原锚点、碰撞及炮口对齐</td>
+</tr>
+<tr>
+<td>P2 · 地图完整装配与回归</td>
+<td>环境美术、Codex、测试</td>
+<td>双方基地、石道、外缘和光照已装配</td>
+<td>校验 450k / 28 材质 / 1024² 规格、目标设备性能、24 对战斗回归；按方案核对 P1 推线时间与血量曲线 ±3%</td>
+</tr>
+<tr>
+<td>后续按需 · 斯维因资料补齐</td>
+<td>角色美术、项目负责人</td>
+<td>Hero B 获独立排期与参考使用许可</td>
+<td>至少一组互补且可核对的视角，补普通右臂、披风内侧和乌鸦资料；经审核后再进入生成或模型改造</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="sources" class="chapter"><h2>证据索引与前序报告</h2><p><a href="https://xxicesnow.github.io/crystalline-stage046-opus-audit/">前轮 Opus 环境审计报告</a> · <a href="https://crystalline-stage05a.manman98.chatgpt.site/">Stage 05A 单线战场灰盒报告</a></p>
+<div aria-label="证据索引与前序报告数据表" class="tablewrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">编号</th>
+<th scope="col">文件或对话</th>
+<th scope="col">修改时间（北京时间）</th>
+<th scope="col">对应内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 7 轮</td>
+<td>桌面任务启动指令与 Opus 设计回复</td>
+<td>消息发送时间未显示</td>
+<td>两个任务包、三项确认决定与设计交付</td>
+</tr>
+<tr>
+<td>第 8 轮</td>
+<td>Blender 制作指令与 Opus 制作回复</td>
+<td>消息发送时间未显示</td>
+<td>原始执行记录、纠错、四选一与后续待办</td>
+</tr>
+<tr>
+<td>A</td>
+<td>HeroA_WeaponReplacement_Plan.md</td>
+<td>2026-12-03 17:39:15</td>
+<td>Opus 的 Hero A v1.1 方案</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Stage05B_ArtDesign_Package.md</td>
+<td>2026-12-03 17:39:23</td>
+<td>Opus 的地图 v1.1 设计包</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>repair03_09_final_lowpoly.json</td>
+<td>2026-12-03 18:04:42</td>
+<td>首个满足 12k 目标的早期减面结果</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>repair03_39_saber_remesh.json</td>
+<td>2026-12-03 18:35:19</td>
+<td>新版弯刀重建与流形检查</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>repair03_48_purge_shells.json</td>
+<td>2026-12-03 18:47:11</td>
+<td>按连通壳切除、握持、导出统计</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>repair03_49_residual.json</td>
+<td>2026-12-03 18:47:38</td>
+<td>残留筛查结果</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>repair03_46_finalcheck.json</td>
+<td>2026-12-03 18:48:07</td>
+<td>最终一次静态回读及 26 张图的逐视角记录</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>repair03_46_finalcheck.log</td>
+<td>2026-12-03 18:48:07</td>
+<td>静态检查的 Blender 运行日志</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>repair03_45_handrepair.json</td>
+<td>2026-12-03 18:44:28</td>
+<td>较早一版的掌心与握柄交叠读数</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Real_MultiView_QA.md</td>
+<td>2026-12-01 19:56:18</td>
+<td>12 月 1 日参考组合的核验边界</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>HeroB_Repair.json</td>
+<td>2026-12-02 19:28:14</td>
+<td>既有 Hero B 修复资产的记录</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>STAGE04_5_REPORT.md</td>
+<td>2026-12-02 20:04:15</td>
+<td>既有模型、技能、近景缺陷和实机情况</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>input.json</td>
+<td>2026-12-03 17:40:42</td>
+<td>地图两个收件版本与哈希</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>anchors.csv</td>
+<td>2026-12-03 17:40:42</td>
+<td>Unity 实测建筑命中与发射坐标</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>reuse.csv</td>
+<td>2026-12-03 17:40:42</td>
+<td>5 个既有模块的许可、实例与实测面数</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Stage05B-制作准备报告.html</td>
+<td>2026-12-03 17:40:42</td>
+<td>地图制作准备回执、方案差异及遮挡测量</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>restore-test.json</td>
+<td>2026-12-03 17:40:15</td>
+<td>从基线恢复的逐文件核对</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>README.md</td>
+<td>2026-12-03 17:32:12</td>
+<td>灰盒验收、回归与原报告入口</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>camera-views.csv</td>
+<td>2026-12-03 17:40:42</td>
+<td>固定视角与采样范围</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>measurements.json</td>
+<td>2026-12-03 17:34:52</td>
+<td>基地、碰撞、摄像机及遮挡测量原始记录</td>
+</tr>
+<tr>
+<td>M9</td>
+<td>comparison.json</td>
+<td>2026-12-03 15:48:02</td>
+<td>灰盒与对照分组的历史比较结果</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</article></div></div></main>
+<footer><div class="container bar"><b>CrystalLine</b><span>阶段性工作记录 · 2026.12.03</span><a href="#top">返回顶部</a></div></footer>
+<script>
+const mobile=document.querySelector('.mobile');
+mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobile.open=false}));
+const links=Array.from(document.querySelectorAll('.stick nav a'));
+const chapters=links.map(a=>document.getElementById(a.hash.slice(1)));
+let queued=false;
+function update(){let current=-1;chapters.forEach((s,i)=>{if(s.getBoundingClientRect().top<=140)current=i});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)current=chapters.length-1;
+links.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});queued=false}
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});update();
+</script></body></html>
