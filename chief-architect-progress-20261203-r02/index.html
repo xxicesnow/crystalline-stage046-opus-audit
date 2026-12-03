@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#241c22"><title>CrystalLine｜首席游戏技术架构师与环境美术总监｜第二轮进展报告</title><meta name="description" content="CrystalLine 首席架构师第二轮进展。查看 Hero A 重建右手、三段动作和 Blender 交付复检，核对 Unity 接手条件。"><link rel="stylesheet" href="assets/report.css"><script defer src="assets/motion.js"></script></head>
+<body><a class="skip" href="#overview">跳到报告正文</a><header><div class="bar"><a class="brand" href="#top" lang="en">CrystalLine</a><span>技术美术研发记录</span><a class="prev" href="https://xxicesnow.github.io/crystalline-stage046-opus-audit/chief-architect-progress-20261203/">第一轮报告 ↗</a></div></header>
+<main id="top"><div class="hero"><div class="hero-in"><div class="intro"><p class="eyebrow">OPUS 5.5 <b> / </b> 工作归档 · 第二轮</p><h1 aria-label="CrystalLine｜首席游戏技术架构师与环境美术总监｜第二轮进展报告">首席游戏技术架构师<br>与环境美术总监<span>第二轮进展报告</span></h1><p class="lead">Hero A 的右手重建、三段动作烘焙及 Blender 复检已完成。带动画的 FBX 已移交，等待 Unity 交互式验证。</p><p class="date">统计截止 <time datetime="2026-12-04T06:14:32+08:00">2026-12-04 06:14:32</time> 北京时间</p></div>
+<figure class="cover"><img src="assets/h33_fingers_e2.webp" alt="分色诊断视图展示重建右手、弯曲指段与握柄代理"><figcaption>Hero A <span>右手握持几何 · Blender 正交 QC</span></figcaption></figure></div></div>
+<div class="metrics"><div><strong>56 <small>根</small></strong><span>交付骨骼 · 含 15 根新增指骨</span></div><div><strong>3 <small>段</small></strong><span>已烘焙动作 · Idle / Walk / Chop</span></div><div><strong>0.053 <small>mm</small></strong><span>采样所得最小手刀间隙</span></div></div>
+<div class="layout"><aside><div class="sticky"><p>报告目录</p><nav aria-label="桌面目录"><a href="#overview">本轮概览</a><a href="#compare">两轮对照</a><a href="#hero-a">Hero A 右手</a><a href="#motion">动作与复检</a><a href="#handoff">文件与交接</a><a href="#hero-b">Hero B</a><a href="#stage-05b">Stage 05B</a><a href="#risks">问题与风险</a><a href="#next">下一轮计划</a></nav></div></aside><article><details class="mobile-nav"><summary>报告目录</summary><nav aria-label="移动目录"><a href="#overview">本轮概览</a><a href="#compare">两轮对照</a><a href="#hero-a">Hero A 右手</a><a href="#motion">动作与复检</a><a href="#handoff">文件与交接</a><a href="#hero-b">Hero B</a><a href="#stage-05b">Stage 05B</a><a href="#risks">问题与风险</a><a href="#next">下一轮计划</a></nav></details><section class="chapter" id="overview"><h2>本轮工作概览</h2>
+<blockquote>
+<p>Hero A 已达到 Unity 移交条件，等待 Codex 进行交互式验证。<br/>
+—— Opus 5.5 最终回复，2026-12-03</p>
+</blockquote>
+<p><strong>已完成并有实际文件或测试证明。</strong> 腥红之月泰达米尔由第一轮无动画的静态换刀模型，推进到带硬表面右手、15 根新增指骨和三段烘焙动作的 FBX。两个 BLEND、交付 FBX、校验表和 24 张预览均已核对。Blender 复检覆盖握持、武器刚性和权重。Unity 交互式验收待 Codex 接手。</p>
+<div aria-label="本轮工作概览数据表格，可横向滚动" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>工作状态</th>
+<th>截止时刻的归类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="status s0">已完成并有实际文件或测试证明</span></td>
+<td>局部重建右手、重新蒙皮、烘焙三动作、交付版 FBX 回读、v1.2 附录、两条资产登记</td>
+</tr>
+<tr>
+<td><span class="status s1">方案已完成，尚未执行</span></td>
+<td>Unity 独立场景验证步骤已明确。地图沿用既有 v1.1，四座防御塔的剪影差异化是下一项设计工作</td>
+</tr>
+<tr>
+<td><span class="status s2">正在执行，尚未完成</span></td>
+<td>截止时未取得仍在运行的新增生产或测试记录。Opus 已提交这轮最终回复</td>
+</tr>
+<tr>
+<td><span class="status s3">尚未启动或存在阻塞</span></td>
+<td>本版 Unity 验证、LOD 与材质绑定、目标设备测试、Hero B 新制作及 Stage 05B 正式场景落地</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="compare"><h2>上一轮 vs 本轮</h2>
+<div aria-label="上一轮 vs 本轮数据表格，可横向滚动" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>第一轮截止时</th>
+<th>第二轮增量</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>右手与握柄</td>
+<td>原手缺少握拳空间，Opus 倾向保留轻微穿插，等待决定</td>
+<td>负责人选择 B，只重建右手与腕部过渡。确认采用 15 根指骨和程序化硬表面建模</td>
+<td><span class="status s0">已完成并有实际文件或测试证明</span></td>
+</tr>
+<tr>
+<td>弯刀</td>
+<td>已有 22,998 三角面的闭合网格，已挂右手</td>
+<td>复用同一弯刀。沿刀轴平移以对齐新手，保留轮廓及后下方刀向</td>
+<td><span class="status s0">已完成并有实际文件或测试证明</span></td>
+</tr>
+<tr>
+<td>动作与导出</td>
+<td>换刀候选 FBX 无动画</td>
+<td>由原 41 骨动作源向新骨架烘焙 Idle、Walk、Chop。交付 FBX 回读得到三段动作，每段 569 条 F-Curve</td>
+<td><span class="status s0">已完成并有实际文件或测试证明</span></td>
+</tr>
+<tr>
+<td>验证范围</td>
+<td>Blender 静帧，26 张；Unity 探针属于更早版本</td>
+<td>新增三动作抽样、权重检查、21 张动作预览与 3 张握持 QC 图</td>
+<td><span class="status s0">已完成并有实际文件或测试证明</span></td>
+</tr>
+<tr>
+<td>Unity</td>
+<td>等握持决策和使用时段</td>
+<td>明确由 Codex 在独立测试场景接管。本轮没有此 FBX 的 Unity 导入或 Play Mode 回执</td>
+<td><span class="status s1">方案已完成，尚未执行</span></td>
+</tr>
+<tr>
+<td>文件与登记</td>
+<td>Hero A v1.1，缺专门候选台账</td>
+<td>Hero A 原方案升至 v1.2，追加实施结果。新台账记录弯刀与重建手部，移交集合已登记</td>
+<td><span class="status s0">已完成并有实际文件或测试证明</span></td>
+</tr>
+<tr>
+<td>英雄 B / 地图</td>
+<td>有斯维因历史原型和地图 v1.1 准备包</td>
+<td>未取得新的斯维因生产记录、地图建筑模型或正式场景。四塔差异化设计待启动</td>
+<td><span class="status s3">尚未启动或存在阻塞</span></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="hero-a"><h2>Hero A · 右手与弯刀</h2>
+<p><strong>已完成并有实际文件或测试证明。</strong> 负责人要求保留主体、前臂、原 41 骨和弯刀。Opus 先用角色多视角确认面朝 +X、右侧为 −Y，再用壳体分色区分手、护腕和旧剑残片。删除旧手 7 壳、1,223 面及旧剑残片 5 壳、291 面，保留前臂、护腕与腕部念珠。第一轮的旧大剑清理已计入历史，本轮仅统计这 12 壳。</p>
+<div aria-label="Hero A · 右手与弯刀数据表格，可横向滚动" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>方法与结果</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拳形与拓扑</td>
+<td>掌心、四指与拇指围绕刀柄建模，拇指压向食指与中指背。新手 578 顶点、608 面、1,176 边，边界边与非流形边均为 0，带符号体积为正</td>
+<td><code>QA/gripB_32_validate.json</code>、三张正交 QC 图</td>
+</tr>
+<tr>
+<td>骨骼与蒙皮</td>
+<td>每指三节，五指共 15 根，增至 56 骨。交付 FBX 回读后，15 根均有主导权重顶点。总权重低于 0.999 的顶点为 0，单项权重超过 1.0001 的计数为 0</td>
+<td><code>QA/gripB_63_bonecheck.json</code>、<code>QA/gripB_65_delivery_recheck.json</code> 及同号脚本</td>
+</tr>
+<tr>
+<td>刀向与挂接</td>
+<td>刀以骨父级挂到 <code>R_Hand</code>，沿自身轴平移约 −0.0812 个源单位。未旋转改向。按工程比例折算全长 1.06127 m，静止刀尖离地 0.14264 m</td>
+<td><code>QA/gripB_64_summary.json</code>、移交报告</td>
+</tr>
+<tr>
+<td>静态握持</td>
+<td>手部检查得到 0 个顶点在刀内，5° 环向分箱无空箱。按项目缩放折算，最近间隙 0.053 mm</td>
+<td><code>QA/gripB_28_qc.json</code>、<code>QA/gripB_64_summary.json</code></td>
+</tr>
+<tr>
+<td>美术表现</td>
+<td>硬表面护手保留红金配色。手部仍缺指甲、甲床和掌纹。分色图用于观察五指与柄轴，不能判断最终材质表现</td>
+<td>移交报告第 7 节、<code>Deliverables/Preview/h33_*.png</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>中间版本曾出现 94 个手部顶点进入刀内、端盖缺权重、法线朝内和部分第一节指骨无权重。Opus 在生成器中调整弯指分布和端盖权重，并修正了把刀柄误当作手部的取景。上述最终数值取自交付版本。</p>
+<div class="qc"><figure><img alt="沿柄轴观察分色护手，白色为诊断用握柄代理" loading="lazy" src="assets/h33_fingers_axis.webp"/><figcaption>沿柄轴观察分色护手，白色为诊断用握柄代理</figcaption></figure><figure><img alt="沿 e1 方向观察掌部与四指" loading="lazy" src="assets/h33_fingers_e1.webp"/><figcaption>沿 e1 方向观察掌部与四指</figcaption></figure><figure><img alt="沿 e2 方向观察指段和拇指位置" loading="lazy" src="assets/h33_fingers_e2.webp"/><figcaption>沿 e2 方向观察指段和拇指位置</figcaption></figure></div>
+
+
+</section>
+<section class="chapter" id="motion"><h2>三段动作与 FBX 复检</h2>
+<p><strong>已完成并有实际文件或测试证明。</strong> 源文件 <code>HeroA_Motions.fbx</code> 已有三段动作。Opus 抽取源骨姿态，写入新骨架的平移、四元数旋转和缩放关键帧。新增指骨随握姿烘焙。尚无独立手指张合表演的交付记录。</p>
+<div aria-label="三段动作与 FBX 复检数据表格，可横向滚动" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th style="text-align:right">FBX 帧范围</th>
+<th style="text-align:right">交付回读抽样</th>
+<th style="text-align:right">刀长漂移</th>
+<th style="text-align:right">握柄至右手骨距离漂移</th>
+<th>刀尖高度范围，按项目比例折算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle · 待机</td>
+<td style="text-align:right">1–369</td>
+<td style="text-align:right">41 帧</td>
+<td style="text-align:right">5.7 × 10⁻⁷</td>
+<td style="text-align:right">7 × 10⁻⁸</td>
+<td>−0.1748 至 −0.0102 m</td>
+</tr>
+<tr>
+<td>Walk · 行走</td>
+<td style="text-align:right">1–57</td>
+<td style="text-align:right">57 帧</td>
+<td style="text-align:right">1.4 × 10⁻⁶</td>
+<td style="text-align:right">9 × 10⁻⁸</td>
+<td>−0.2373 至 0.1423 m</td>
+</tr>
+<tr>
+<td>Chop · 劈砍</td>
+<td style="text-align:right">1–159</td>
+<td style="text-align:right">53 帧</td>
+<td style="text-align:right">3.17 × 10⁻⁶</td>
+<td style="text-align:right">2.4 × 10⁻⁷</td>
+<td>−0.4816 至 2.1444 m</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>测试方式。</strong> <code>Tools/gripB_65_delivery_recheck.py</code> 将最终 FBX 导回 Blender 5.2.5，绑定对应 Action 与 Slot 后采样。表中两列漂移沿用源坐标单位。早期静音 NLA 的静止读数已作废。工作文件的汇总曾把握柄漂移记作 0.0，交付 FBX 回读留下上表的浮点微差。</p>
+<p><strong>穿插判据。</strong> <code>QA/gripB_62_gripmotion.json</code> 记录 Chop / Idle / Walk 分别抽查 32 / 31 / 57 帧，使用变形后手部顶点与弯刀表面的最近距离，三组最小值均为 0.053 mm。静态检查还做了内外判断。Opus 据此给出“武器刚性成立，握持全程保持”的结论。动态最近距离本身没有内外符号，也未覆盖每一个动作帧，Unity 最终缩放下仍需检查。</p>
+<p><strong>动作命名。</strong> <code>QA/gripB_59_takenames.json</code> 核对出 FBX 内部 Take 名为 <code>idle</code>、<code>walk</code>、<code>chop</code>。Blender 回读时显示的 <code>HeroA|chop</code> 等名称含导入器添加的对象名。Opus 预期 Unity 将读出干净名称，实际 Clip 名待 Model Importer 确认。脚部有角色全身预览，未取得专门量化脚部畸变的验收记录。</p>
+<p>下列静帧由 <code>Tools/gripB_61_motionpreview.py</code> 从带动画的 Blender 工作文件渲染，FBX 回读数据另见上表。网页可切换三段动作并逐张查看，每段七张，帧间隔随取样位置变化。</p>
+<figure class="viewer" data-viewer=""><div class="viewer-head"><strong>动作关键帧</strong><label>选择动作 <select id="take"><option value="chop">Chop · 劈砍</option><option value="idle">Idle · 待机</option><option value="walk">Walk · 行走</option></select></label></div><div class="motion-image"><img alt="Chop，第 45 帧，Blender 动作预览" id="motion-img" src="assets/mv_chop_045.webp"/></div><div class="controls"><button aria-pressed="false" id="play" type="button">播放预览</button><input aria-label="选择采样帧" id="frame" max="6" min="0" step="1" type="range" value="2"/><output for="frame" id="frame-label">第 45 帧 · 3 / 7</output></div><figcaption>带动画 BLEND 的实际渲染。每段选取七张静帧，播放时按相同间隔轮换。</figcaption><noscript>当前显示 Chop 第 45 帧。启用 JavaScript 可切换取样帧。</noscript></figure>
+</section>
+<section class="chapter" id="handoff"><h2>新增文件与工具交接</h2>
+<p><strong>已完成并有实际文件或测试证明。</strong> 模型与验证目录为 <code>ArtSource/HeroA_Grip_B_UnityHandoff/</code>。下表中以 <code>Deliverables/</code>、<code>Tools/</code> 或 <code>QA/</code> 开头的路径均相对此目录。另列的 <code>Reports/</code> 和 <code>Docs/</code> 路径相对 CrystalLine 项目根。</p>
+<div aria-label="新增文件与工具交接数据表格，可横向滚动" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>实际路径</th>
+<th>用途或核验结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Deliverables/HeroA_Grip_B_Unity.fbx</code></td>
+<td>唯一指定给 Unity 的主交付。3,443,372 字节，SHA-256 为 <code>8da03da1dcb857dd560de760e8ae964f80959e61cafa4b1fbfb0bd505594924a</code></td>
+</tr>
+<tr>
+<td><code>Deliverables/HeroA_Grip_B_Static.blend</code></td>
+<td>静态右手重建工程，3,340,171 字节</td>
+</tr>
+<tr>
+<td><code>Deliverables/HeroA_Grip_B_Animated.blend</code></td>
+<td>带动作的 Blender 工程，5,738,902 字节</td>
+</tr>
+<tr>
+<td><code>Deliverables/SHA256SUMS.txt</code> 与 <code>Deliverables/Preview/</code></td>
+<td>已独立复算三份模型文件哈希。预览含 3 张握持图及 21 张动作图；Design 交付目录与工程交付目录的 28 个文件逐字节一致</td>
+</tr>
+<tr>
+<td><code>Tools/gripB_24_handgen5.py</code>、<code>Tools/gripB_42_extract.py</code>、<code>Tools/gripB_43_bake.py</code></td>
+<td>手、骨与权重生成；动作姿态抽取；烘焙与导出。目录共 61 份 Python 脚本，含探索版本</td>
+</tr>
+<tr>
+<td><code>QA/gripB_64_summary.json</code>、<code>QA/gripB_65_delivery_recheck.json</code>、<code>QA/gripB_65_delivery_recheck.log</code></td>
+<td>工作阶段汇总与最终 FBX 复检。完整 QA 目录含 53 份 JSON、57 份日志及其他诊断素材</td>
+</tr>
+<tr>
+<td><code>Reports/Stage046/HeroA_WeaponReplacement/HeroA_WeaponReplacement_Plan.md</code></td>
+<td>升至 v1.2，追加路线 B 实施结果、遗留项和移交声明</td>
+</tr>
+<tr>
+<td><code>Docs/Stage05B/Intake/candidates.json</code></td>
+<td>首次登记弯刀和重建手部两条 B 级候选。均用于 Hero A</td>
+</tr>
+<tr>
+<td><code>assets/HeroA 手部重建与 Unity 移交报告.md</code>（Design 项目内）</td>
+<td>Opus 九节原文。移交集合第 3 版共 18 个已登记成员，含报告、模型、校验表、3 张握持图和 10 张选登动作图</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>工具分工。</strong> Opus 5.5 组织取证、建模、烘焙、复检与交付。Blender 5.2.5 CLI 和 Python 实际执行生产检查。Tripo 提供既有角色、弯刀与动作输入，本轮没有新生成回执，移交报告记载新增额度支出为零。Codex 本次复核来源、哈希、报告和发布。Unity 6.3 LTS / URP 17.3 的交互验证属于下一项交接任务。</p>
+</section>
+<section class="chapter" id="hero-b"><h2>Hero B · 绝代智将斯维因</h2>
+<p><strong>尚未启动或存在阻塞。</strong> 本轮指令聚焦 Hero A。核查角色资产、原型、参考资料和场景目录后，未取得斯维因新增模型、参考包、结构分析、新制作方案、动作或 Unity 验收。第一轮已有可玩原型与历史修复记录。参考资料仍缺普通右臂、披风内侧和乌鸦部分结构的可靠观察角度，上一轮获准作为生成输入的组合为 0 套。若要启动新制作，负责人需先明确排期、补齐参考并确认使用范围。</p>
+</section>
+<section class="chapter" id="stage-05b"><h2>Stage 05B · 地图正式美术</h2>
+<p><strong>已完成并有实际文件或测试证明。</strong> 本轮在地图收件目录新增候选清单，但实际登记对象只有 Hero A 的 Tripo 弯刀和本项目程序化右手。表内记录了来源、许可说明、测试与采用决定。它能证明登记行为；本轮未取得额外的第三方原始授权凭证，也未将外部原始素材随网页发布。</p>
+<p><strong>方案已完成，尚未执行。</strong> Opus 最终回复确认原有地图方案，下一步为四座防御塔设计可互相区分的外形轮廓。双方基地、P1 高地、中央石道、材质与光照要求延续第一轮 v1.1。旧灰盒、450k 三角面预算与锚点测量只作为对照依据。</p>
+<p><strong>尚未启动或存在阻塞。</strong> 截止时未取得四塔新设计稿、建筑网格、新材质库或正式场景 <code>Assets/Stage05/Scenes/Stage05_Art.unity</code>，也未取得本轮地图回归或性能数据。历史场景截图可在前期报告查看。<a href="https://xxicesnow.github.io/crystalline-stage046-opus-audit/chief-architect-progress-20261203/">第一轮架构师报告</a> · <a href="https://crystalline-stage05a.manman98.chatgpt.site/">Stage 05A 灰盒报告</a></p>
+<figure><img alt="Stage 05A 已验收灰盒全景，只作场景位置对照。来源为 Verification/Stage05A/Images/panorama.png" loading="lazy" src="assets/stage05a-context.webp"/><figcaption>Stage 05A 已验收灰盒全景，只作场景位置对照。来源为 Verification/Stage05A/Images/panorama.png</figcaption></figure>
+</section>
+<section class="chapter" id="risks"><h2>问题与风险</h2>
+<div aria-label="问题与风险数据表格，可横向滚动" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>事项</th>
+<th>状态</th>
+<th>对交付的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原右手容不下刀柄、手指权重缺失、旧导出只读出单一动作</td>
+<td><span class="status s0">已完成并有实际文件或测试证明</span></td>
+<td>新右手几何、15 个有效指骨组、三段 FBX 动作均已在 Blender 回读。旧诊断中的失败版保留在本地追溯</td>
+</tr>
+<tr>
+<td>刀尖低于地面</td>
+<td><span class="status s3">尚未启动或存在阻塞</span></td>
+<td>Chop 最低约 −0.48 m，Idle、Walk 也有负值。Opus 将 Chop 归因于原动作曲线，是否修姿态要结合 Unity 地面、角色缩放和机位决定</td>
+</tr>
+<tr>
+<td>负缩放、法线、手指映射</td>
+<td><span class="status s3">尚未启动或存在阻塞</span></td>
+<td>弯刀缩放为 (−0.54, −0.54, −0.54)，需查镜像、剔除及法线；Index / Ring / Pinky 等指链需核对 Avatar 映射</td>
+</tr>
+<tr>
+<td>近景质量与预算</td>
+<td><span class="status s3">尚未启动或存在阻塞</span></td>
+<td>硬表面手缺写实细节，需评估实际机位。弯刀仍有 22,998 三角面，超原 12,000 目标 10,998 面，LOD 与 Unity 材质绑定待做</td>
+</tr>
+<tr>
+<td>外部素材使用范围</td>
+<td><span class="status s3">尚未启动或存在阻塞</span></td>
+<td>候选台账记录了项目内使用判断。外部参考、模型源文件的再分发许可未获独立确认</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="next"><h2>下一轮执行计划</h2>
+<div aria-label="下一轮执行计划数据表格，可横向滚动" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>优先级与负责人</th>
+<th>前置条件</th>
+<th>交付物与完成标准</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 · Codex / Unity</td>
+<td>核对主 FBX 校验和，使用独立 Hero A 测试场景和 Unity 独占时段</td>
+<td>记录实际导入版本、Humanoid Avatar 是否有效、15 根指骨映射、三段 Clip 名和范围、武器父子关系、WeaponAnchor 与法线表现</td>
+<td><span class="status s1">方案已完成，尚未执行</span></td>
+</tr>
+<tr>
+<td>P0 · Codex / Animator、Play Mode</td>
+<td>完成导入及 Animator 配置</td>
+<td>三段动作真实播放，每段至少 5 个关键帧。交付截图、帧号和检查表，覆盖跟手、穿插、刀长、脚部、刀尖与地面、最终缩放及法线</td>
+<td><span class="status s1">方案已完成，尚未执行</span></td>
+</tr>
+<tr>
+<td>P1 · 项目负责人、Opus / Blender</td>
+<td>已有 Unity 复现帧、实际机位和可接受阈值</td>
+<td>决定是否修 Chop 下劈或手部近景。需要修改时按同一动作、帧号与机位交付修前修后对照，并回归三段动作</td>
+<td><span class="status s3">尚未启动或存在阻塞</span></td>
+</tr>
+<tr>
+<td>P1 · 技术美术 / Blender、URP</td>
+<td>确认面数预算与材质表现</td>
+<td>制作 LOD、刀刃发光与冷银刀身材质，提交各级面数、实际 Unity 材质绑定和目标机型测量</td>
+<td><span class="status s1">方案已完成，尚未执行</span></td>
+</tr>
+<tr>
+<td>P2 · 环境美术 / Opus、Codex</td>
+<td>沿用地图 v1.1 与 05A 锚点，登记实际选用素材及其授权依据</td>
+<td>先交付四塔差异化剪影与双方 P1 视角对照，评审后进入独立场景。验收包含遮挡、预算与玩法回归</td>
+<td><span class="status s1">方案已完成，尚未执行</span></td>
+</tr>
+<tr>
+<td>另行排期 · 角色美术 / Hero B</td>
+<td>负责人确认启动并批准可用参考</td>
+<td>提交补齐视角的参考包与针对现有原型的结构分析，再确定模型改动</td>
+<td><span class="status s3">尚未启动或存在阻塞</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>本轮依据可在本地原始归档按时间与路径回查。记录覆盖 1 条本轮制作指令、1 次含两项选择的确认、131 段 Opus 执行或交付文字、九节移交报告及 18 个登记附件；工具调用的底层输出未逐条抄录。公开页仅呈现整理后的结论和项目预览。</p>
+</section></article></div></main><footer><div>CrystalLine · 第二轮工作归档</div><a href="#top">返回顶部 ↑</a></footer></body></html>
