@@ -1,0 +1,139 @@
+Unity 6000.3.29f1 pipeline Mobile_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) GPU NVIDIA GeForce RTX 4070
+Rig Human scale 1 useFileScale True source scale 0.01 importNormals Import
+Take chop clip chop first 0 last 158
+Take idle clip idle first 0 last 368
+Take walk clip walk first 0 last 56
+Clip __preview__chop length=6.583333 fps=24 human=True loop=False
+Clip __preview__idle length=15.33333 fps=24 human=True loop=False
+Clip __preview__walk length=2.375 fps=24 human=True loop=False
+Clip chop length=6.583333 fps=24 human=True loop=False
+Clip idle length=15.33333 fps=24 human=True loop=True
+Clip walk length=2.333333 fps=24 human=True loop=True
+Avatar HeroA_Grip_B_UnityAvatar valid=True human=True
+Map Hips = Hip
+Map LeftUpperLeg = L_Thigh
+Map RightUpperLeg = R_Thigh
+Map LeftLowerLeg = L_Calf
+Map RightLowerLeg = R_Calf
+Map LeftFoot = L_Foot
+Map RightFoot = R_Foot
+Map Spine = Waist
+Map Chest = Spine01
+Map Neck = NeckTwist01
+Map Head = Head
+Map LeftShoulder = L_Clavicle
+Map RightShoulder = R_Clavicle
+Map LeftUpperArm = L_Upperarm
+Map RightUpperArm = R_Upperarm
+Map LeftLowerArm = L_Forearm
+Map RightLowerArm = R_Forearm
+Map LeftHand = L_Hand
+Map RightHand = R_Hand
+Map LeftToes = L_ToeBase
+Map RightToes = R_ToeBase
+Map LeftEye = —
+Map RightEye = —
+Map Jaw = —
+Map LeftThumbProximal = —
+Map LeftThumbIntermediate = —
+Map LeftThumbDistal = —
+Map LeftIndexProximal = —
+Map LeftIndexIntermediate = —
+Map LeftIndexDistal = —
+Map LeftMiddleProximal = —
+Map LeftMiddleIntermediate = —
+Map LeftMiddleDistal = —
+Map LeftRingProximal = —
+Map LeftRingIntermediate = —
+Map LeftRingDistal = —
+Map LeftLittleProximal = —
+Map LeftLittleIntermediate = —
+Map LeftLittleDistal = —
+Map RightThumbProximal = R_Thumb1
+Map RightThumbIntermediate = R_Thumb2
+Map RightThumbDistal = R_Thumb3
+Map RightIndexProximal = R_Index1
+Map RightIndexIntermediate = R_Index2
+Map RightIndexDistal = R_Index3
+Map RightMiddleProximal = R_Middle1
+Map RightMiddleIntermediate = R_Middle2
+Map RightMiddleDistal = R_Middle3
+Map RightRingProximal = R_Ring1
+Map RightRingIntermediate = R_Ring2
+Map RightRingDistal = R_Ring3
+Map RightLittleProximal = R_Pinky1
+Map RightLittleIntermediate = R_Pinky2
+Map RightLittleDistal = R_Pinky3
+Map UpperChest = Spine02
+Node  localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA localScale=(100.00000, 100.00000, 100.00000)
+Node HeroA/Root localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip localScale=(0.99999, 0.99999, 0.99999)
+Node HeroA/Root/Hip/Pelvis localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/L_Thigh localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/L_Thigh/L_Calf localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/L_Thigh/L_Calf/L_CalfTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/L_Thigh/L_Calf/L_CalfTwist01/L_CalfTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/L_Thigh/L_Calf/L_Foot localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/L_Thigh/L_Calf/L_Foot/L_ToeBase localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/L_Thigh/L_ThighTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/L_Thigh/L_ThighTwist01/L_ThighTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/R_Thigh localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/R_Thigh/R_Calf localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/R_Thigh/R_Calf/R_CalfTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/R_Thigh/R_Calf/R_CalfTwist01/R_CalfTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/R_Thigh/R_Calf/R_Foot localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/R_Thigh/R_Calf/R_Foot/R_ToeBase localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/R_Thigh/R_ThighTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Pelvis/R_Thigh/R_ThighTwist01/R_ThighTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/L_Clavicle localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/L_Clavicle/L_Upperarm localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/L_Clavicle/L_Upperarm/L_Forearm localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/L_Clavicle/L_Upperarm/L_Forearm/L_ForearmTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/L_Clavicle/L_Upperarm/L_Forearm/L_ForearmTwist01/L_ForearmTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/L_Clavicle/L_Upperarm/L_Forearm/L_Hand localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/L_Clavicle/L_Upperarm/L_UpperarmTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/L_Clavicle/L_Upperarm/L_UpperarmTwist01/L_UpperarmTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/NeckTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/NeckTwist01/NeckTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/NeckTwist01/NeckTwist02/Head localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_ForearmTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_ForearmTwist01/R_ForearmTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Index1 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Index1/R_Index2 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Index1/R_Index2/R_Index3 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Middle1 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Middle1/R_Middle2 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Middle1/R_Middle2/R_Middle3 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Pinky1 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Pinky1/R_Pinky2 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Pinky1/R_Pinky2/R_Pinky3 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Ring1 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Ring1/R_Ring2 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Ring1/R_Ring2/R_Ring3 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Thumb1 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Thumb1/R_Thumb2 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/R_Thumb1/R_Thumb2/R_Thumb3 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_Forearm/R_Hand/Saber_LowPoly_Clean localScale=(-0.54000, -0.54000, -0.54000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_UpperarmTwist01 localScale=(1.00000, 1.00000, 1.00000)
+Node HeroA/Root/Hip/Waist/Spine01/Spine02/R_Clavicle/R_Upperarm/R_UpperarmTwist01/R_UpperarmTwist02 localScale=(1.00000, 1.00000, 1.00000)
+Node tripo_node_c0a7aebe-785a-4d56-b874-e19ade01deb0 localScale=(100.00000, 100.00000, 100.00000)
+Mesh Saber_LowPoly_Clean verts=11499 tris=22998 bones=0 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.00, 0.00, 0.00) local2world=-30.88559	39.02514	20.95358	0.01468
+-32.17368	-37.32251	22.08669	0.14727
+-30.44459	-0.14841	-44.59890	-0.06057
+0.00000	0.00000	0.00000	1.00000
+
+Slot tripo_mat_598a1223-33bd-4fc3-8151-1f3a65a8fc17 shader=Universal Render Pipeline/Lit base= color=RGBA(0.906, 0.906, 0.906, 1.000)
+Mesh tripo_node_c0a7aebe-785a-4d56-b874-e19ade01deb0 verts=32531 tris=45779 bones=56 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.00, 0.00, 0.00) local2world=100.00000	0.00000	0.00000	0.00017
+0.00000	-0.00001	99.99999	0.00061
+0.00000	-99.99999	-0.00001	-0.00014
+0.00000	0.00000	0.00000	1.00000
+
+Slot hero_body shader=Universal Render Pipeline/Lit base= color=RGBA(0.584, 0.566, 0.601, 1.000)

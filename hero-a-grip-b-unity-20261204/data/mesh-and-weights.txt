@@ -1,0 +1,48 @@
+GPU NVIDIA GeForce RTX 4070
+body=32531 tris=45779 bones=56 uniqueBindBones=56 bindposes=56 weightsBadSum=0 badIndex=0 invalidWeights=0 aboveFour=0
+bodyUV=32531 bodySubmeshes=1 saberUV=0 saberSubmeshes=1 saberNormals=11499 positiveDot=22987 negativeDot=11 degenerate=0 signedLocalVolume=4.20043517789666E-09 cull=2 determinant=-1266851
+localSaber=(-0.540000, -0.540000, -0.540001) parent=R_Hand WeaponAnchor=False duplicates=
+tipLocal=(0.00000715, 0.00490615, 0.00090867) pommelLocal=(0.00002480, -0.00490222, -0.00024309) forward=(-0.0144, 0.0000, -0.9999)
+Head 4037
+L_CalfTwist01 829
+L_CalfTwist02 838
+L_Clavicle 1451
+L_Foot 202
+L_ForearmTwist01 341
+L_ForearmTwist02 293
+L_Hand 632
+L_ThighTwist01 3644
+L_ThighTwist02 1708
+L_ToeBase 105
+L_UpperarmTwist01 852
+L_UpperarmTwist02 346
+R_CalfTwist01 934
+R_CalfTwist02 711
+R_Clavicle 1508
+R_Foot 221
+R_ForearmTwist01 259
+R_ForearmTwist02 1507
+R_Hand 3367
+R_Index1 65
+R_Index2 52
+R_Index3 233
+R_Middle1 66
+R_Middle2 52
+R_Middle3 233
+R_Pinky1 66
+R_Pinky2 52
+R_Pinky3 233
+R_Ring1 66
+R_Ring2 52
+R_Ring3 233
+R_ThighTwist01 2624
+R_ThighTwist02 1614
+R_Thumb1 57
+R_Thumb2 68
+R_Thumb3 281
+R_ToeBase 894
+R_UpperarmTwist01 195
+R_UpperarmTwist02 285
+Spine01 554
+Spine02 295
+Waist 476

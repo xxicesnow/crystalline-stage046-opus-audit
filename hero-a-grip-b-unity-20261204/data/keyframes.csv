@@ -1,0 +1,25 @@
+﻿实际Clip,Unity帧,Blender对应帧,秒,刀尖Y_m,左脚Y_m,右脚Y_m,问题与观察,姿态图,战斗镜头,手部近景
+idle,0,1,0.0000,0.21996,0.01481,0.00170,拇指与食指之间可见空隙,images/Idle-000-pose.webp,images/Idle-000-battle.webp,images/Idle-000-opposite.webp
+idle,92,93,3.8333,0.26890,0.01421,-0.00206,右脚最低点轻微低于地面,images/Idle-092-pose.webp,images/Idle-092-battle.webp,images/Idle-092-opposite.webp
+idle,184,185,7.6667,0.23067,0.04094,-0.00674,刀尖保持在地面以上,images/Idle-184-pose.webp,images/Idle-184-battle.webp,images/Idle-184-opposite.webp
+idle,212,213,8.8333,0.14084,0.03672,-0.00408,本动作刀尖最低,images/Idle-212-pose.webp,images/Idle-212-battle.webp,images/Idle-212-opposite.webp
+idle,276,277,11.5000,0.22063,0.05537,-0.00290,握柄与右手骨保持固定距离,images/Idle-276-pose.webp,images/Idle-276-battle.webp,images/Idle-276-opposite.webp
+idle,312,313,13.0000,0.22740,0.02092,-0.01257,本动作右脚穿地最深,images/Idle-312-pose.webp,images/Idle-312-battle.webp,images/Idle-312-opposite.webp
+idle,368,369,15.3333,0.21998,0.01487,0.00167,循环端姿态回到起始附近,images/Idle-368-pose.webp,images/Idle-368-battle.webp,images/Idle-368-opposite.webp
+walk,0,1,0.0000,0.26468,0.00763,0.04786,腕部与刀柄同步起步,images/Walk-000-pose.webp,images/Walk-000-battle.webp,images/Walk-000-opposite.webp
+walk,13,14,0.5417,0.22072,0.14794,-0.03045,本动作右脚穿地最深,images/Walk-013-pose.webp,images/Walk-013-battle.webp,images/Walk-013-opposite.webp
+walk,14,15,0.5833,0.17503,0.12047,-0.02980,右手主导区域与柄体局部相交,images/Walk-014-pose.webp,images/Walk-014-battle.webp,images/Walk-014-opposite.webp
+walk,22,23,0.9167,0.07359,0.07081,0.02417,本动作刀尖最低,images/Walk-022-pose.webp,images/Walk-022-battle.webp,images/Walk-022-opposite.webp
+walk,28,29,1.1667,0.25351,0.00584,0.08566,左脚接近支撑面,images/Walk-028-pose.webp,images/Walk-028-battle.webp,images/Walk-028-opposite.webp
+walk,42,43,1.7500,0.15214,0.11351,-0.02714,右脚低于地面，握姿偏差仍可见,images/Walk-042-pose.webp,images/Walk-042-battle.webp,images/Walk-042-opposite.webp
+walk,56,57,2.3333,0.26419,0.00759,0.04798,循环端无武器翻转,images/Walk-056-pose.webp,images/Walk-056-battle.webp,images/Walk-056-opposite.webp
+chop,0,1,0.0000,0.25504,0.00689,-0.01382,开始下劈，拇指未扣回食指,images/Chop-000-pose.webp,images/Chop-000-battle.webp,images/Chop-000-opposite.webp
+chop,39,40,1.6250,1.45712,-0.07395,-0.07380,举刀阶段，两脚已低于地面,images/Chop-039-pose.webp,images/Chop-039-battle.webp,images/Chop-039-opposite.webp
+chop,43,44,1.7917,2.26419,-0.09519,-0.09325,左脚接近穿地最深点,images/Chop-043-pose.webp,images/Chop-043-battle.webp,images/Chop-043-opposite.webp
+chop,44,45,1.8333,2.29347,-0.09512,-0.09429,右脚接近穿地最深点,images/Chop-044-pose.webp,images/Chop-044-battle.webp,images/Chop-044-opposite.webp
+chop,50,51,2.0833,-0.05747,0.06902,0.07151,整数帧刀尖最低，两脚已在地面上方,images/Chop-050-pose.webp,images/Chop-050-battle.webp,images/Chop-050-opposite.webp
+chop,51,52,2.1250,-0.01970,0.10359,0.10511,刀尖仍在地面以下,images/Chop-051-pose.webp,images/Chop-051-battle.webp,images/Chop-051-opposite.webp
+chop,52,53,2.1667,-0.02757,0.11883,0.12412,刀尖仍在地面以下，双脚高于地面,images/Chop-052-pose.webp,images/Chop-052-battle.webp,images/Chop-052-opposite.webp
+chop,79,80,3.2917,0.15763,0.00704,-0.01420,刀尖出地，指间偏差仍在,images/Chop-079-pose.webp,images/Chop-079-battle.webp,images/Chop-079-opposite.webp
+chop,118,119,4.9167,0.27476,-0.00045,-0.01964,已回收至低持姿势,images/Chop-118-pose.webp,images/Chop-118-battle.webp,images/Chop-118-opposite.webp
+chop,158,159,6.5833,0.25504,0.00689,-0.01382,片尾；自然播放另行验证自动回 Idle,images/Chop-158-pose.webp,images/Chop-158-battle.webp,images/Chop-158-opposite.webp
